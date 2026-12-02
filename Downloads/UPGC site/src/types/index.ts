@@ -132,6 +132,14 @@ export interface DayMoment {
   caption: Localized;
   image: string;
   focus: string; // object-position CSS
+  /** Couleur du « ciel » (fond de la section) à ce moment de la journée. */
+  sky: string;
+  /** Couleur d'accent de la carte (pastille horaire, filet). */
+  accent: string;
+  /** Texte de la pastille sur l'accent (contraste). */
+  onAccent: string;
+  /** Moment nocturne : la section passe en texte clair. */
+  night?: boolean;
 }
 
 export interface Testimonial extends Draftable {

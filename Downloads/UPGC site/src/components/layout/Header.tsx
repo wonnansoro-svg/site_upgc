@@ -36,9 +36,13 @@ function useThemeUnderHeader(offset = 40): Theme {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    // Une section peut changer de thème sans défilement (ex. la nuit de « Une journée à l'UPGC »)
+    const mo = new MutationObserver(onScroll);
+    mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['data-theme'] });
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      mo.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [offset]);
