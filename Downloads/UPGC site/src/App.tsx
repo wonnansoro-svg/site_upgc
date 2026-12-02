@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import {
   collection,
@@ -12,10 +12,9 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Navbar } from './components/Navbar';
-import { PortalAuthGate } from './components/PortalAuthGate';
-import { PortalDashboard } from './components/PortalDashboard';
-import { PublicShowcase } from './components/PublicShowcase';
+import { SiteApp } from './components/SiteApp';
+import { LocaleProvider } from './i18n/LocaleProvider';
+import { LenisProvider } from './hooks/useLenis';
 import {
   ACADEMIC_UNITS,
   INITIAL_COURSE_RESOURCES,
@@ -31,6 +30,11 @@ import {
   UserProfile,
 } from './types/upgc';
 
+// Le portail étudiant n'est chargé qu'à son ouverture (allège le site public)
+const Navbar = lazy(() => import('./components/Navbar').then((m) => ({ default: m.Navbar })));
+const PortalAuthGate = lazy(() => import('./components/PortalAuthGate').then((m) => ({ default: m.PortalAuthGate })));
+const PortalDashboard = lazy(() => import('./components/PortalDashboard').then((m) => ({ default: m.PortalDashboard })));
+
 const ADMIN_EMAIL = 'wonnan@digifemmes.com';
 
 function AppContent() {
@@ -45,7 +49,8 @@ function AppContent() {
     INITIAL_COURSE_RESOURCES
   );
   const [libraryBooks, setLibraryBooks] = useState<LibraryBook[]>(INITIAL_LIBRARY_BOOKS);
-  const [newsEvents, setNewsEvents] = useState<NewsEventItem[]>(INITIAL_NEWS_EVENTS);
+  // Actualités Firestore : conservées pour le portail, la vitrine utilise src/content/news.ts
+  const [, setNewsEvents] = useState<NewsEventItem[]>(INITIAL_NEWS_EVENTS);
 
   const isAdmin =
     Boolean(authUser?.emailVerified) && authUser?.email === ADMIN_EMAIL;
@@ -201,7 +206,13 @@ function AppContent() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Site public (vitrine immersive) : il a son propre header et son pied de page
+  if (mode === 'public') {
+    return <SiteApp onOpenPortal={handleOpenPortal} />;
+  }
+
   return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF8F4]" />}>
     <div className="min-h-screen flex flex-col">
       <Navbar
         mode={mode}
@@ -214,14 +225,7 @@ function AppContent() {
         }}
       />
 
-      {mode === 'public' ? (
-        <PublicShowcase
-          courseResources={courseResources}
-          libraryBooks={libraryBooks}
-          newsEvents={newsEvents}
-          onOpenPortal={handleOpenPortal}
-        />
-      ) : !authReady ? (
+      {!authReady ? (
         <div className="flex-1 flex items-center justify-center p-12 bg-[#FAF8F4]">
           <p className="text-sm text-[#57534E]">Vérification de votre session UPGC...</p>
         </div>
@@ -239,13 +243,18 @@ function AppContent() {
         />
       )}
     </div>
+    </Suspense>
   );
 }
 
 export default function App() {
   return (
     <ErrorBoundary>
-      <AppContent />
+      <LocaleProvider>
+        <LenisProvider>
+          <AppContent />
+        </LenisProvider>
+      </LocaleProvider>
     </ErrorBoundary>
   );
 }

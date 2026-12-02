@@ -215,7 +215,7 @@ export const ServicesHorizontalRail: React.FC<{
 
   if (!pinned) {
     return (
-      <section id="services" className="bg-[#0B1F16] text-white py-16 overflow-hidden">
+      <section id="services" data-theme="dark" className="bg-[#0B1F16] text-white py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RailHeading />
         </div>
@@ -239,6 +239,7 @@ export const ServicesHorizontalRail: React.FC<{
     <section
       id="services"
       ref={sectionRef}
+      data-theme="dark"
       className="relative bg-[#0B1F16] text-white"
       style={{ height: `calc(100vh + ${distance}px)` }}
     >

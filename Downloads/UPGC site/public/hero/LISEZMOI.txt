@@ -1,0 +1,12 @@
+Séquence d'images du hero (plan-séquence piloté par le scroll)
+
+Déposez ici les images de votre vidéo, nommées :
+  frame_0001.webp, frame_0002.webp, ... frame_0180.webp
+
+Puis indiquez leur nombre dans src/content/site.ts (HERO_SEQUENCE.frameCount).
+Tant que ce dossier est vide, le site simule le plan-séquence avec les photos du campus.
+
+Extraction depuis une vidéo (ffmpeg requis), 30 images/s, largeur 1920 px :
+  ffmpeg -i campus.mp4 -vf "fps=30,scale=1920:-1" -c:v libwebp -quality 72 frame_%04d.webp
+
+Conseil : 150 à 250 images au total, chacune < 120 Ko.
