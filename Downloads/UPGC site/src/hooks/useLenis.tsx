@@ -6,6 +6,11 @@ import { useReducedMotion } from './useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Outil de diagnostic, en développement uniquement
+if (import.meta.env.DEV) {
+  (window as unknown as { __ST: typeof ScrollTrigger }).__ST = ScrollTrigger;
+}
+
 interface LenisContextValue {
   scrollTo: (target: string | number | HTMLElement, opts?: { offset?: number; immediate?: boolean }) => void;
   stop: () => void;

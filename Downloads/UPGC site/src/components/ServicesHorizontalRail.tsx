@@ -11,8 +11,9 @@ import {
 import { ArrowRight, Lock, Unlock } from 'lucide-react';
 import { DIGITAL_SERVICES, DigitalServiceCard } from '../data/upgcCatalog';
 import { PortalTab } from '../types/upgc';
+import { useLocale } from '../i18n/LocaleProvider';
+import { LineReveal } from './ui/LineReveal';
 
-const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /* Palette UPGC : vert ivoirien, blanc cassé, orange du drapeau, bleu ciel du logo, jaune du logo */
 const CARD_THEMES = [
@@ -22,11 +23,6 @@ const CARD_THEMES = [
   { bg: '#3AA8DC', text: '#0B1F16', muted: 'rgba(11,31,22,0.80)', index: 'rgba(255,255,255,0.32)', pillBg: '#0B1F16', pillText: '#FFFFFF', chip: 'rgba(11,31,22,0.10)' },
   { bg: '#FFD42A', text: '#12100E', muted: 'rgba(18,16,14,0.78)', index: 'rgba(0,112,60,0.18)', pillBg: '#00703C', pillText: '#FFFFFF', chip: 'rgba(18,16,14,0.08)' },
 ] as const;
-
-const TITLE_LINES = [
-  { text: 'Votre campus,', color: '#FFFFFF' },
-  { text: 'en ligne.', color: '#F77F00' },
-];
 
 /** Écran large et animations autorisées → galerie épinglée ; sinon défilement horizontal natif. */
 function usePinnedLayout(): boolean {
@@ -52,6 +48,7 @@ const ServiceCard: React.FC<{
   className?: string;
 }> = ({ service, idx, total, onClick, onFocus, className = '' }) => {
   const shouldReduce = useReducedMotion();
+  const { t } = useLocale();
   const theme = CARD_THEMES[idx % CARD_THEMES.length];
   const number = String(idx + 1).padStart(2, '0');
 
@@ -87,7 +84,7 @@ const ServiceCard: React.FC<{
           ) : (
             <Unlock className="w-3 h-3" aria-hidden="true" />
           )}
-          {service.requiresAuth ? 'Accès membre' : 'Accès libre'}
+          {service.requiresAuth ? t({ fr: 'Accès membre', en: 'Members' }) : t({ fr: 'Accès libre', en: 'Open access' })}
         </span>
       </div>
 
@@ -98,10 +95,10 @@ const ServiceCard: React.FC<{
         >
           {service.subtitle}
         </p>
-        <h3 className="font-condensed uppercase text-[clamp(2.75rem,4.2vw,4rem)] leading-[0.88] mt-2 text-balance">
+        <h3 className="font-condensed uppercase text-[clamp(2rem,min(4.2vw,6.5vh),4rem)] leading-[0.92] mt-3 text-balance">
           {service.name}
         </h3>
-        <p style={{ color: theme.muted }} className="text-sm leading-relaxed mt-4 max-w-[28ch]">
+        <p style={{ color: theme.muted }} className="text-sm leading-relaxed mt-3 max-w-[28ch] line-clamp-3">
           {service.description}
         </p>
       </div>
@@ -110,7 +107,7 @@ const ServiceCard: React.FC<{
         style={{ backgroundColor: theme.pillBg, color: theme.pillText }}
         className="relative self-start inline-flex items-center gap-2 rounded-full pl-5 pr-2 py-2 text-sm font-semibold"
       >
-        Ouvrir le service
+        {t({ fr: 'Ouvrir le service', en: 'Open the service' })}
         <span
           style={{ backgroundColor: theme.pillText, color: theme.pillBg }}
           className="w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-45"
@@ -123,34 +120,27 @@ const ServiceCard: React.FC<{
 };
 
 const RailHeading: React.FC<{ activeIdx?: number }> = ({ activeIdx }) => {
-  const shouldReduce = useReducedMotion();
+  const { t } = useLocale();
   return (
     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div>
         <p className="text-xs uppercase tracking-[0.25em] text-[#FFD42A] font-semibold">
-          Environnement Numérique de Travail
+          {t({ fr: 'Environnement Numérique de Travail', en: 'Digital campus' })}
         </p>
-        <h2 className="font-condensed uppercase text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.86] mt-3">
-          {TITLE_LINES.map((line, i) => (
-            <span key={line.text} className="block overflow-hidden pb-1">
-              <motion.span
-                className="block"
-                style={{ color: line.color }}
-                initial={shouldReduce ? false : { y: '105%', filter: 'blur(6px)' }}
-                whileInView={{ y: '0%', filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.9, delay: i * 0.12, ease: EASE_OUT }}
-              >
-                {line.text}
-              </motion.span>
-            </span>
-          ))}
-        </h2>
+        {/* Révélé par GSAP sur la position du titre (l'ancien déclencheur attendait que le texte
+            masqué soit visible à 60 % : il ne se déclenchait jamais et le titre restait caché) */}
+        <LineReveal
+          text={t({ fr: 'Votre campus,\nen ligne.', en: 'Your campus,\nonline.' })}
+          className="font-condensed uppercase text-[clamp(2.5rem,min(9vw,11vh),8.5rem)] leading-[0.92] mt-3 text-white"
+          lineClasses={{ 1: 'text-[#F77F00]' }}
+        />
       </div>
       <div className="max-w-sm space-y-4">
         <p className="text-sm text-stone-300 leading-relaxed">
-          Notes LMD, emplois du temps, bibliothèque numérique, communiqués et messagerie
-          institutionnelle : tous les services de l'UPGC, au même endroit.
+          {t({
+            fr: "Notes LMD, emplois du temps, bibliothèque numérique, communiqués et messagerie institutionnelle : tous les services de l'UPGC, au même endroit.",
+            en: 'LMD grades, timetables, digital library, announcements and institutional email: every UPGC service in one place.',
+          })}
         </p>
         {activeIdx !== undefined && (
           <p className="font-condensed text-5xl text-white tabular-nums leading-none" aria-hidden="true">
@@ -167,6 +157,7 @@ export const ServicesHorizontalRail: React.FC<{
   onServiceClick: (serviceId: string, portalTab: PortalTab | null) => void;
 }> = ({ onServiceClick }) => {
   const pinned = usePinnedLayout();
+  const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -254,15 +245,15 @@ export const ServicesHorizontalRail: React.FC<{
           }}
         />
 
-        <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+        <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-32 shrink-0">
           <RailHeading activeIdx={activeIdx} />
         </div>
 
-        <div ref={viewportRef} className="relative flex-1 flex items-center mt-6 min-h-0">
+        <div ref={viewportRef} className="relative flex-1 flex items-stretch py-5 min-h-0">
           <motion.div
             ref={trackRef}
             style={{ x }}
-            className="flex gap-5 pl-[max(1rem,calc((100vw-80rem)/2+2rem))] pr-[8vw] will-change-transform"
+            className="flex h-full items-center gap-5 pl-[max(1rem,calc((100vw-80rem)/2+2rem))] pr-[8vw] will-change-transform"
           >
             {DIGITAL_SERVICES.map((service, idx) => (
               <ServiceCard
@@ -272,7 +263,7 @@ export const ServicesHorizontalRail: React.FC<{
                 total={total}
                 onClick={() => onServiceClick(service.id, service.portalTab)}
                 onFocus={() => focusCard(idx)}
-                className="w-[340px] lg:w-[380px] h-[min(52vh,470px)] min-h-[380px]"
+                className="w-[320px] lg:w-[360px] h-full max-h-[470px] min-h-[300px]"
               />
             ))}
           </motion.div>
@@ -287,7 +278,7 @@ export const ServicesHorizontalRail: React.FC<{
             />
           </div>
           <span className="text-[11px] uppercase tracking-[0.25em] text-stone-400 whitespace-nowrap">
-            Faites défiler →
+            {t({ fr: 'Faites défiler', en: 'Scroll' })} →
           </span>
         </div>
       </div>

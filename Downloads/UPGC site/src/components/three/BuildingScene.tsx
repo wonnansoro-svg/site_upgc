@@ -4,6 +4,7 @@ import { PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { ScreenProjector } from './ScreenProjector';
 import { useTextTexture } from './textTexture';
+import { useVisibleFrameloop } from "./useVisibleFrameloop";
 
 /* Bibliothèque universitaire : 5 niveaux aménagés (salles connectées, salle informatique,
    coworking, studio e-learning, terrasse). Au scroll : façade → dessus → 3/4 → vue éclatée,
@@ -372,11 +373,12 @@ const Model: React.FC<ModelProps> = ({ progressRef, floors, floorGroups, labelEl
 export const BuildingScene: React.FC<BuildingSceneProps> = ({ progressRef, floors }) => {
   const floorGroups = useRef<(THREE.Object3D | null)[]>([]);
   const labelEls = useRef<(HTMLElement | null)[]>([]);
+  const [frameRef, frameloop] = useVisibleFrameloop<HTMLDivElement>();
   const anchors = floors.map(() => ({ position: LABEL_ANCHOR }));
 
   return (
-    <div className="relative w-full h-full">
-      <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} aria-label="Maquette 3D de la bibliothèque">
+    <div ref={frameRef} className="relative w-full h-full">
+      <Canvas frameloop={frameloop} shadows dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }} aria-label="Maquette 3D de la bibliothèque">
         <PerspectiveCamera makeDefault position={[0, 0.8, 10.5]} fov={34} />
         <ambientLight intensity={0.85} />
         <directionalLight position={[4, 9, 6]} intensity={1.35} castShadow shadow-mapSize={[1024, 1024]} />

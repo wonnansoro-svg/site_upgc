@@ -99,12 +99,12 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenPortal, onAppl
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color] duration-300 ${
         dark
           ? atTop
             ? 'bg-gradient-to-b from-black/50 to-transparent'
-            : 'bg-[#0A0A0A]/75 backdrop-blur-md border-b border-white/10'
-          : 'bg-[#F7F5F2]/85 backdrop-blur-md border-b border-black/5'
+            : 'bg-[#0A0A0A]/95 border-b border-white/10'
+          : 'bg-[#F7F5F2]/[0.97] border-b border-black/5'
       } ${text}`}
     >
       {/* Liens secondaires */}

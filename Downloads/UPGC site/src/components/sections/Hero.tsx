@@ -22,6 +22,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [statsProgress, setStatsProgress] = useState(0);
+  const lastStats = useRef(0);
 
   const sequence = useScrollSequence(canvasRef, {
     frameCount: HERO_SEQUENCE.frameCount,
@@ -53,8 +54,13 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
         end: 'bottom bottom',
         onUpdate: (self) => {
           sequence.render(self.progress);
-          const local = (self.progress - sStart) / (sEnd - sStart);
-          setStatsProgress(Math.min(1, Math.max(0, local)));
+          // on ne redessine les compteurs que si leur valeur change réellement (évite un rendu React à chaque image)
+          const local = Math.min(1, Math.max(0, (self.progress - sStart) / (sEnd - sStart)));
+          const rounded = Math.round(local * 100) / 100;
+          if (rounded !== lastStats.current) {
+            lastStats.current = rounded;
+            setStatsProgress(rounded);
+          }
         },
       });
 
@@ -100,13 +106,13 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
           </span>
         </span>
       </div>
-      <div data-opening-meta className="absolute inset-x-0 top-28 lg:top-36 text-center px-6">
+      <div data-opening-meta className="pointer-events-none absolute inset-x-0 top-28 lg:top-36 text-center px-6">
         <p data-intro className="font-grotesk font-light text-white/80 text-lg sm:text-2xl">{t(HERO.greeting)}</p>
         <h1 data-intro className="mt-2 font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.35em] text-white">
           {SITE.name}
         </h1>
       </div>
-      <div data-opening-meta className="absolute left-0 right-0 bottom-0 px-4 sm:px-8 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+      <div data-opening-meta className="pointer-events-none absolute left-0 right-0 bottom-0 px-4 sm:px-8 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
         <div data-intro>
           <p className="font-grotesk font-light text-2xl sm:text-4xl max-w-xl leading-tight">{t(HERO.tagline)}</p>
           <p className="mt-3 text-[11px] uppercase tracking-[0.25em] text-white/70">{t(HERO.founded)}</p>

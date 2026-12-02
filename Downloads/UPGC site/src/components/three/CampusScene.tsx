@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { ScreenProjector } from './ScreenProjector';
 import { useTextTexture } from './textTexture';
+import { useVisibleFrameloop } from "./useVisibleFrameloop";
 
 /* Maquette d'architecte low-poly du campus (illustrative). Couleurs : bâtiments blancs/gris,
    arbres vert sapin, accents aux couleurs UPGC (orange, vert, bleu ciel). */
@@ -352,9 +353,10 @@ const CampusModel: React.FC = () => (
 
 export const CampusScene: React.FC<CampusSceneProps> = ({ target, zoom, hotspots, signs }) => {
   const hotspotEls = useRef<(HTMLDivElement | null)[]>([]);
+  const [frameRef, frameloop] = useVisibleFrameloop<HTMLDivElement>();
   return (
-    <div className="relative w-full h-full">
-      <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true }} aria-label="Maquette 3D du campus">
+    <div ref={frameRef} className="relative w-full h-full">
+      <Canvas frameloop={frameloop} shadows dpr={[1, 1.5]} gl={{ antialias: true }} aria-label="Maquette 3D du campus">
         <color attach="background" args={['#F1EEE6']} />
         <OrthographicCamera makeDefault position={[20, 20, 20]} zoom={zoom} near={-100} far={200} />
         <CameraRig target={target} zoom={zoom} />

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -64,34 +64,49 @@ export const StudentLife: React.FC = () => {
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
   const pinned = !reduced && !mobile;
+  const spaceRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [scrollLen, setScrollLen] = useState(0);
   const total = DAY_MOMENTS.length;
   const current = DAY_MOMENTS[active];
   const night = pinned && Boolean(current.night);
 
+  // Longueur de défilement de la galerie : au moins 1,6 écran pour laisser le temps au « ciel » de changer
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!pinned || !track) return;
+    const measure = () => setScrollLen(Math.round(Math.max(track.scrollWidth - window.innerWidth, window.innerHeight * 1.6)));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [pinned]);
+
+  /* Épinglage en CSS natif (position: sticky), comme les autres sections : l'ancien épinglage
+     GSAP sortait l'élément du flux au début et à la fin, ce qui faisait « sauter » la page. */
   useGSAP(
     () => {
+      const space = spaceRef.current;
       const pinEl = pinRef.current;
       const track = trackRef.current;
-      if (!pinned || !pinEl || !track) return;
+      if (!pinned || !space || !pinEl || !track || scrollLen === 0) return;
 
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      // Longueur de défilement : au moins 1,6 écran pour laisser le temps au « ciel » de changer
-      const scrollLen = () => Math.max(distance(), window.innerHeight * 1.6);
+      const range = { trigger: space, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true };
 
-      // 1. Défilement horizontal épinglé
+      // 1. Défilement horizontal
       const hTween = gsap.to(track, {
         x: () => -distance(),
         ease: 'none',
         scrollTrigger: {
-          trigger: pinEl,
-          start: 'top top',
-          end: () => `+=${scrollLen()}`,
-          pin: true,
+          ...range,
           scrub: 0.6,
-          invalidateOnRefresh: true,
           onUpdate: (self) => setActive(Math.min(total - 1, Math.round(self.progress * (total - 1)))),
         },
       });
@@ -99,7 +114,7 @@ export const StudentLife: React.FC = () => {
       // 2. Le ciel change de l'aube à la nuit, le soleil avance sur la frise
       const sky = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: pinEl, start: 'top top', end: () => `+=${scrollLen()}`, scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { ...range, scrub: true },
       });
       sky.set(pinEl, { backgroundColor: DAY_MOMENTS[0].sky });
       DAY_MOMENTS.slice(1).forEach((m) =>
@@ -107,7 +122,7 @@ export const StudentLife: React.FC = () => {
         sky.to(pinEl, { backgroundColor: m.sky, duration: 1, ease: m.night ? 'expo.in' : 'none' })
       );
       sky.fromTo('[data-day-fill]', { scaleX: 0 }, { scaleX: 1, duration: total - 1 }, 0);
-      sky.fromTo('[data-sun]', { left: '0%' }, { left: '100%', duration: total - 1 }, 0);
+      sky.fromTo('[data-sun]', { xPercent: 0 }, { xPercent: 100, duration: total - 1 }, 0);
       sky.to({}, { duration: 0.6 }); // la nuit reste affichée un instant avant la suite
 
       // 3. Chaque carte monte et se redresse en entrant ; sa photo glisse en parallaxe
@@ -138,16 +153,18 @@ export const StudentLife: React.FC = () => {
         }
       });
     },
-    { scope: pinRef, dependencies: [pinned, total] }
+    { scope: pinRef, dependencies: [pinned, total, scrollLen] }
   );
 
   const titleColor = night ? 'text-white' : 'text-[#0A0A0A]';
 
   return (
     <section id="vie-etudiante" data-theme={night ? 'dark' : 'light'} className="bg-[#F7F5F2] text-[#0A0A0A]">
+      {/* Espace de défilement : la galerie reste collée en haut de l'écran pendant qu'on le parcourt */}
+      <div ref={spaceRef} className="relative" style={pinned ? { height: `calc(100vh + ${scrollLen}px)` } : undefined}>
       <div
         ref={pinRef}
-        className={pinned ? 'relative h-screen overflow-hidden flex flex-col justify-center pt-20' : 'py-24'}
+        className={pinned ? 'sticky top-0 h-screen overflow-hidden flex flex-col justify-center pt-20' : 'py-24'}
         style={pinned ? { backgroundColor: DAY_MOMENTS[0].sky } : undefined}
       >
         {/* Heure géante en filigrane */}
@@ -207,12 +224,13 @@ export const StudentLife: React.FC = () => {
           <div className="relative max-w-[90rem] w-full mx-auto px-4 sm:px-6 mt-8">
             <div className={`relative h-px ${night ? 'bg-white/20' : 'bg-black/15'}`}>
               <div data-day-fill className="absolute inset-0 origin-left bg-gradient-to-r from-[#F77F00] via-[#FFD42A] to-[#009E60]" />
-              <span
-                data-sun
-                className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full shadow-[0_0_24px_6px_rgba(255,212,42,0.55)] transition-colors duration-500"
-                style={{ backgroundColor: night ? '#F7F5F2' : '#FFD42A' }}
-                aria-hidden="true"
-              />
+              {/* le soleil : son conteneur (pleine largeur) glisse de 0 à 100 % par transformation, sans recalcul de mise en page */}
+              <span data-sun className="absolute inset-0 pointer-events-none will-change-transform" aria-hidden="true">
+                <span
+                  className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full shadow-[0_0_24px_6px_rgba(255,212,42,0.55)] transition-colors duration-500"
+                  style={{ backgroundColor: night ? "#F7F5F2" : "#FFD42A" }}
+                />
+              </span>
             </div>
             <div className="relative mt-3 h-4">
               {DAY_MOMENTS.map((m, i) => (
@@ -229,6 +247,8 @@ export const StudentLife: React.FC = () => {
             </div>
           </div>
         )}
+      </div>
+
       </div>
 
       {/* Témoignages : défilement automatique, pause au survol */}

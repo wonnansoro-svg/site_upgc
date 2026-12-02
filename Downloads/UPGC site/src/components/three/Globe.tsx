@@ -8,6 +8,7 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, MultiLineString, MultiPolygon, Polygon, Position } from 'geojson';
 import countriesTopo from 'world-atlas/countries-110m.json';
 import { ScreenProjector } from './ScreenProjector';
+import { useVisibleFrameloop } from "./useVisibleFrameloop";
 
 /* Globe terrestre interactif : continents en points, frontières des pays (Natural Earth,
    domaine public, via world-atlas), arcs depuis Korhogo et repères cliquables des partenaires.
@@ -223,6 +224,7 @@ export const Globe: React.FC<GlobeProps> = ({ origin, points, activeId, onSelect
   const controls = useRef<OrbitControlsImpl | null>(null);
   const userDragging = useRef(false);
   const labelEls = useRef<(HTMLElement | null)[]>([]);
+  const [frameRef, frameloop] = useVisibleFrameloop<HTMLDivElement>();
   const originVec = useMemo(() => toVec(origin.lat, origin.lng), [origin.lat, origin.lng]);
   const targets = useMemo(() => points.map((p) => ({ ...p, vec: toVec(p.lat, p.lng) })), [points]);
   const active = targets.find((p) => p.id === activeId) ?? targets[0];
@@ -235,8 +237,8 @@ export const Globe: React.FC<GlobeProps> = ({ origin, points, activeId, onSelect
   ];
 
   return (
-    <div className="relative w-full h-full select-none">
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.2, 6.2], fov: 40 }} gl={{ antialias: true, alpha: true }} aria-label="Globe terrestre des partenaires" style={{ cursor: 'grab' }}>
+    <div ref={frameRef} className="relative w-full h-full select-none">
+      <Canvas frameloop={frameloop} dpr={[1, 1.5]} camera={{ position: [0, 1.2, 6.2], fov: 40 }} gl={{ antialias: true, alpha: true }} aria-label="Globe terrestre des partenaires" style={{ cursor: 'grab' }}>
         <Stars count={density > 9000 ? 1400 : 500} />
         <mesh>
           <sphereGeometry args={[R, 64, 64]} />

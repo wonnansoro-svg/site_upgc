@@ -45,7 +45,7 @@ export const Cursor: React.FC = () => {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1.5 -mt-1.5 w-3 h-3 rounded-full bg-[#F77F00] mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1.5 -mt-1.5 w-3 h-3 rounded-full bg-[#F77F00]/80 ring-2 ring-white/60"
     />
   );
 };
