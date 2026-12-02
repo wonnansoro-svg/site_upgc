@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private university member profile (student, faculty, or administrator).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "matricule": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "role": { "type": "string", "enum": ["student", "faculty", "admin"] },
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "maxLength": 40 },
+        "mfaEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "matricule", "role", "ufr", "mfaEnabled", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Online university registration or re-registration dossier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matricule": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "type": { "type": "string", "enum": ["inscription", "reinscription"] },
+        "status": { "type": "string", "enum": ["en_attente", "valide", "rejete"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "matricule", "fullName", "ufr", "department", "level", "academicYear", "type", "status", "createdAt", "updatedAt"]
+    },
+    "TuitionPayment": {
+      "title": "TuitionPayment",
+      "description": "Tuition fee payment record and verification status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 48 },
+        "label": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "amountFcfa": { "type": "number" },
+        "method": { "type": "string", "enum": ["TresorPay", "Orange Money", "MTN MoMo", "Wave", "Virement Bancaire"] },
+        "status": { "type": "string", "enum": ["en_verification", "paye"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reference", "label", "amountFcfa", "method", "status", "createdAt", "updatedAt"]
+    },
+    "AcademicRecord": {
+      "title": "AcademicRecord",
+      "description": "LMD grade or diploma record for a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ueCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "ueTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "semester": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "credits": { "type": "number" },
+        "grade": { "type": "number" },
+        "status": { "type": "string", "enum": ["admis", "ajourne", "en_cours"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ueCode", "ueTitle", "semester", "ufr", "credits", "grade", "status", "createdAt", "updatedAt"]
+    },
+    "CourseResource": {
+      "title": "CourseResource",
+      "description": "Real-time syllabus and pedagogical resource published per faculty.",
+      "type": "object",
+      "properties": {
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "instructorName": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "level": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "resourceType": { "type": "string", "enum": ["syllabus", "cours", "td", "tp"] },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ufr", "department", "title", "instructorName", "level", "summary", "resourceType", "authorId", "createdAt", "updatedAt"]
+    },
+    "LibraryBook": {
+      "title": "LibraryBook",
+      "description": "Digital and physical university library catalog item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "isbn": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "availableCopies": { "type": "number" },
+        "totalCopies": { "type": "number" },
+        "digitalExcerpt": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "publishedYear": { "type": "number" }
+      },
+      "required": ["title", "author", "ufr", "isbn", "availableCopies", "totalCopies", "digitalExcerpt", "publishedYear"]
+    },
+    "LibraryReservation": {
+      "title": "LibraryReservation",
+      "description": "Book reservation submitted by an authenticated university member.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "status": { "type": "string", "enum": ["reserve", "emprunte", "retourne", "annule"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "bookId", "bookTitle", "status", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Instant message between students and faculty.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["student", "faculty", "admin"] },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "senderId", "senderName", "senderRole", "recipientId", "body", "createdAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Collaborative academic project workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "ufr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["actif", "archive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "ufr", "description", "status", "createdAt", "updatedAt"]
+    },
+    "CloudProjectFile": {
+      "title": "CloudProjectFile",
+      "description": "File deliverable inside a collaborative cloud project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fileName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "fileType": { "type": "string", "enum": ["PDF", "DOCX", "XLSX", "ZIP", "Dataset"] },
+        "sizeLabel": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "projectOwnerId", "uploaderId", "uploaderName", "fileName", "fileType", "sizeLabel", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Real-time notification for a student or campus-wide announcement.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["scolarite", "academique", "bibliotheque", "securite"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "title", "message", "category", "isRead", "createdAt"]
+    },
+    "NewsEvent": {
+      "title": "NewsEvent",
+      "description": "Public university news article or calendar event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "eventDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["actualite", "evenement"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "category", "eventDate", "location", "kind", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private university member profiles indexed by Firebase Auth UID."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student online enrollment and re-enrollment dossiers."
+    },
+    "/tuition_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/TuitionPayment" },
+      "description": "Tuition payment records linked to student UID."
+    },
+    "/academic_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AcademicRecord" },
+      "description": "Official LMD grades and transcripts per student."
+    },
+    "/course_resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/CourseResource" },
+      "description": "Course syllabi and pedagogical resources published per UFR."
+    },
+    "/library_catalog/{bookId}": {
+      "schema": { "$ref": "#/entities/LibraryBook" },
+      "description": "Digital and physical library catalog."
+    },
+    "/library_reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/LibraryReservation" },
+      "description": "Book reservations owned by authenticated members."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Instant messaging between faculty and students."
+    },
+    "/cloud_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "Collaborative cloud storage project spaces."
+    },
+    "/cloud_projects/{projectId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/CloudProjectFile" },
+      "description": "Deliverables uploaded inside a collaborative project."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Real-time notifications targeted to a user or all members."
+    },
+    "/news_events/{itemId}": {
+      "schema": { "$ref": "#/entities/NewsEvent" },
+      "description": "Public UPGC news and academic calendar items."
+    }
+  }
+}

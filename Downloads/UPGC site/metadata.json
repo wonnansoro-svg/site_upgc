@@ -1,0 +1,6 @@
+{
+  "name": "Université Peleforo Gon Coulibaly — Portail Officiel & Espace Étudiant",
+  "description": "Site institutionnel et portail numérique sécurisé de l'Université Peleforo Gon Coulibaly (UPGC) de Korhogo : formations LMD, scolarité, résultats académiques, bibliothèque numérique, messagerie et espace collaboratif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
