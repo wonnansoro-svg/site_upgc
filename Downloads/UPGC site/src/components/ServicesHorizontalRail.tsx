@@ -1,0 +1,295 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import { ArrowRight, Lock, Unlock } from 'lucide-react';
+import { DIGITAL_SERVICES, DigitalServiceCard } from '../data/upgcCatalog';
+import { PortalTab } from '../types/upgc';
+
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+/* Palette UPGC : vert ivoirien, blanc cassé, orange du drapeau, bleu ciel du logo, jaune du logo */
+const CARD_THEMES = [
+  { bg: '#00703C', text: '#FFFFFF', muted: 'rgba(255,255,255,0.78)', index: 'rgba(255,255,255,0.22)', pillBg: '#FFFFFF', pillText: '#00703C', chip: 'rgba(255,255,255,0.14)' },
+  { bg: '#F7F5F2', text: '#12100E', muted: '#57534E', index: 'rgba(0,112,60,0.16)', pillBg: '#00703C', pillText: '#FFFFFF', chip: 'rgba(0,112,60,0.10)' },
+  { bg: '#F77F00', text: '#12100E', muted: 'rgba(18,16,14,0.78)', index: 'rgba(18,16,14,0.16)', pillBg: '#12100E', pillText: '#FFFFFF', chip: 'rgba(18,16,14,0.10)' },
+  { bg: '#3AA8DC', text: '#0B1F16', muted: 'rgba(11,31,22,0.80)', index: 'rgba(255,255,255,0.32)', pillBg: '#0B1F16', pillText: '#FFFFFF', chip: 'rgba(11,31,22,0.10)' },
+  { bg: '#FFD42A', text: '#12100E', muted: 'rgba(18,16,14,0.78)', index: 'rgba(0,112,60,0.18)', pillBg: '#00703C', pillText: '#FFFFFF', chip: 'rgba(18,16,14,0.08)' },
+] as const;
+
+const TITLE_LINES = [
+  { text: 'Votre campus,', color: '#FFFFFF' },
+  { text: 'en ligne.', color: '#F77F00' },
+];
+
+/** Écran large et animations autorisées → galerie épinglée ; sinon défilement horizontal natif. */
+function usePinnedLayout(): boolean {
+  const shouldReduce = useReducedMotion();
+  const [isWide, setIsWide] = useState(() =>
+    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => setIsWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return isWide && !shouldReduce;
+}
+
+const ServiceCard: React.FC<{
+  service: DigitalServiceCard;
+  idx: number;
+  total: number;
+  onClick: () => void;
+  onFocus?: () => void;
+  className?: string;
+}> = ({ service, idx, total, onClick, onFocus, className = '' }) => {
+  const shouldReduce = useReducedMotion();
+  const theme = CARD_THEMES[idx % CARD_THEMES.length];
+  const number = String(idx + 1).padStart(2, '0');
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      onFocus={onFocus}
+      whileHover={shouldReduce ? undefined : { y: -10, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      style={{ backgroundColor: theme.bg, color: theme.text }}
+      className={`group relative shrink-0 text-left rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFD42A] ${className}`}
+    >
+      {/* Numéro géant en filigrane */}
+      <span
+        aria-hidden="true"
+        style={{ color: theme.index }}
+        className="pointer-events-none absolute -right-3 -top-6 font-condensed text-[10rem] leading-none select-none transition-transform duration-500 group-hover:-translate-y-2"
+      >
+        {number}
+      </span>
+
+      <div className="relative flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.18em]">
+        <span className="tabular-nums">
+          {number} <span style={{ color: theme.muted }}>/ {String(total).padStart(2, '0')}</span>
+        </span>
+        <span
+          style={{ backgroundColor: theme.chip }}
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 tracking-[0.12em]"
+        >
+          {service.requiresAuth ? (
+            <Lock className="w-3 h-3" aria-hidden="true" />
+          ) : (
+            <Unlock className="w-3 h-3" aria-hidden="true" />
+          )}
+          {service.requiresAuth ? 'Accès membre' : 'Accès libre'}
+        </span>
+      </div>
+
+      <div className="relative">
+        <p
+          style={{ color: theme.muted }}
+          className="text-xs font-semibold uppercase tracking-[0.2em]"
+        >
+          {service.subtitle}
+        </p>
+        <h3 className="font-condensed uppercase text-[clamp(2.75rem,4.2vw,4rem)] leading-[0.88] mt-2 text-balance">
+          {service.name}
+        </h3>
+        <p style={{ color: theme.muted }} className="text-sm leading-relaxed mt-4 max-w-[28ch]">
+          {service.description}
+        </p>
+      </div>
+
+      <span
+        style={{ backgroundColor: theme.pillBg, color: theme.pillText }}
+        className="relative self-start inline-flex items-center gap-2 rounded-full pl-5 pr-2 py-2 text-sm font-semibold"
+      >
+        Ouvrir le service
+        <span
+          style={{ backgroundColor: theme.pillText, color: theme.pillBg }}
+          className="w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-45"
+        >
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </span>
+      </span>
+    </motion.button>
+  );
+};
+
+const RailHeading: React.FC<{ activeIdx?: number }> = ({ activeIdx }) => {
+  const shouldReduce = useReducedMotion();
+  return (
+    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <p className="text-xs uppercase tracking-[0.25em] text-[#FFD42A] font-semibold">
+          Environnement Numérique de Travail
+        </p>
+        <h2 className="font-condensed uppercase text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.86] mt-3">
+          {TITLE_LINES.map((line, i) => (
+            <span key={line.text} className="block overflow-hidden pb-1">
+              <motion.span
+                className="block"
+                style={{ color: line.color }}
+                initial={shouldReduce ? false : { y: '105%', filter: 'blur(6px)' }}
+                whileInView={{ y: '0%', filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.9, delay: i * 0.12, ease: EASE_OUT }}
+              >
+                {line.text}
+              </motion.span>
+            </span>
+          ))}
+        </h2>
+      </div>
+      <div className="max-w-sm space-y-4">
+        <p className="text-sm text-stone-300 leading-relaxed">
+          Notes LMD, emplois du temps, bibliothèque numérique, communiqués et messagerie
+          institutionnelle : tous les services de l'UPGC, au même endroit.
+        </p>
+        {activeIdx !== undefined && (
+          <p className="font-condensed text-5xl text-white tabular-nums leading-none" aria-hidden="true">
+            {String(activeIdx + 1).padStart(2, '0')}
+            <span className="text-stone-500"> / {String(DIGITAL_SERVICES.length).padStart(2, '0')}</span>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const ServicesHorizontalRail: React.FC<{
+  onServiceClick: (serviceId: string, portalTab: PortalTab | null) => void;
+}> = ({ onServiceClick }) => {
+  const pinned = usePinnedLayout();
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const distanceMV = useMotionValue(0);
+  const total = DIGITAL_SERVICES.length;
+
+  // Mesure la longueur de défilement horizontal nécessaire
+  useEffect(() => {
+    if (!pinned) return;
+    const measure = () => {
+      const track = trackRef.current;
+      const viewport = viewportRef.current;
+      if (!track || !viewport) return;
+      const d = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      setDistance(d);
+      distanceMV.set(d);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (trackRef.current) ro.observe(trackRef.current);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    return () => ro.disconnect();
+  }, [pinned, distanceMV]);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+  const rawX = useTransform([scrollYProgress, distanceMV], ([p, d]: number[]) => -p * d);
+  const x = useSpring(rawX, { stiffness: 140, damping: 30, mass: 0.4 });
+  const progressScale = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    setActiveIdx(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
+  });
+
+  // Navigation clavier : amène la carte focalisée dans le champ
+  const focusCard = (idx: number) => {
+    const section = sectionRef.current;
+    if (!section || distance === 0) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (idx / (total - 1)) * distance, behavior: 'smooth' });
+  };
+
+  if (!pinned) {
+    return (
+      <section id="services" className="bg-[#0B1F16] text-white py-16 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RailHeading />
+        </div>
+        <div className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 lg:px-8 pb-4 [scrollbar-width:none]">
+          {DIGITAL_SERVICES.map((service, idx) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              idx={idx}
+              total={total}
+              onClick={() => onServiceClick(service.id, service.portalTab)}
+              className="snap-start w-[82vw] max-w-[340px] min-h-[440px]"
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="services"
+      ref={sectionRef}
+      className="relative bg-[#0B1F16] text-white"
+      style={{ height: `calc(100vh + ${distance}px)` }}
+    >
+      <div className="sticky top-0 h-screen flex flex-col overflow-hidden">
+        {/* Halo d'ambiance aux couleurs du drapeau */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              'radial-gradient(60% 50% at 10% 0%, rgba(247,127,0,0.18), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(0,158,96,0.22), transparent 70%)',
+          }}
+        />
+
+        <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <RailHeading activeIdx={activeIdx} />
+        </div>
+
+        <div ref={viewportRef} className="relative flex-1 flex items-center mt-6 min-h-0">
+          <motion.div
+            ref={trackRef}
+            style={{ x }}
+            className="flex gap-5 pl-[max(1rem,calc((100vw-80rem)/2+2rem))] pr-[8vw] will-change-transform"
+          >
+            {DIGITAL_SERVICES.map((service, idx) => (
+              <ServiceCard
+                key={service.id}
+                service={service}
+                idx={idx}
+                total={total}
+                onClick={() => onServiceClick(service.id, service.portalTab)}
+                onFocus={() => focusCard(idx)}
+                className="w-[340px] lg:w-[380px] h-[min(52vh,470px)] min-h-[380px]"
+              />
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Barre de progression */}
+        <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex items-center gap-4">
+          <div className="flex-1 h-[3px] bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              style={{ scaleX: progressScale }}
+              className="h-full origin-left bg-gradient-to-r from-[#F77F00] via-[#FFFFFF] to-[#009E60]"
+            />
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.25em] text-stone-400 whitespace-nowrap">
+            Faites défiler →
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+};

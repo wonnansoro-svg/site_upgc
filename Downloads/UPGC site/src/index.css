@@ -4,6 +4,7 @@
   --font-serif: "Fraunces", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-condensed: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
 
   /* Palette UPGC : logo (bleu ciel, orange, vert laurier, jaune) + drapeau ivoirien */
   --color-ci-orange: #F77F00;

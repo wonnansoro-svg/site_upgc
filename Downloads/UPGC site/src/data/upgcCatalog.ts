@@ -7,7 +7,6 @@ import {
 
 export const UPGC_ASSETS = {
   heroCampus: '/images/hero_upgc_campus_1796172028845.jpg',
-  calaoEmblem: '/images/upgc_calao_emblem_1796172028904.jpg',
   logo: '/logo-upgc.png',
   sciencesLab: '/images/ufr_sciences_lab_1796172029321.jpg',
   igaField: '/images/ufr_iga_agropastoral_1796172030896.jpg',

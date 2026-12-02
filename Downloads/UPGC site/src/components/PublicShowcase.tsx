@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight,
   BookOpen,
   Calendar,
   FileText,
@@ -20,7 +19,6 @@ import {
 import {
   ACADEMIC_UNITS,
   COOPERATION_PARTNERS,
-  DIGITAL_SERVICES,
   GOVERNANCE_DATA,
   KARITE_LAB_SPOTLIGHT,
   OFFICIAL_COMMUNIQUES,
@@ -45,9 +43,9 @@ import {
   HorizontalVideothequeRail,
   ScrollProgressRule,
   SplitFlapAcademicBoard,
-  TiltShowcaseCard,
 } from './MotionPrimitives';
 import { UfrIsometricStage } from './UfrIsometricStage';
+import { ServicesHorizontalRail } from './ServicesHorizontalRail';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -190,52 +188,8 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
         </div>
       </section>
 
-      {/* 2. SERVICES NUMÉRIQUES UNIVERSITAIRES (3D PERSPECTIVE TILT CARDS) */}
-      <section id="services" className="bg-white border-b border-[#E5E0D5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <ClipLineReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
-                Environnement Numérique de Travail
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1C1917] mt-1">
-                Services et ressources en ligne
-              </h2>
-            </div>
-            <p className="text-sm text-[#57534E] max-w-md">
-              Accès centralisé aux notes, emplois du temps, bibliothèque numérique, communiqués et
-              messagerie institutionnelle.
-            </p>
-          </ClipLineReveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {DIGITAL_SERVICES.map((service) => (
-              <TiltShowcaseCard
-                key={service.id}
-                onClick={() => handleServiceClick(service.id, service.portalTab)}
-                className="group text-left bg-[#FAF8F4] hover:bg-white border border-[#E5E0D5] hover:border-[#00703C] rounded-xl p-5 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#78716C]">
-                    <span>{service.subtitle}</span>
-                    <span>{service.requiresAuth ? 'Accès membre' : 'Accès libre'}</span>
-                  </div>
-                  <h3 className="text-lg font-serif font-semibold text-[#1C1917] group-hover:text-[#00703C] mt-2">
-                    {service.name}
-                  </h3>
-                  <p className="text-sm text-[#57534E] mt-1.5 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#00703C]">
-                  <span>Ouvrir le service</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
-                </span>
-              </TiltShowcaseCard>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. SERVICES NUMÉRIQUES — GALERIE HORIZONTALE ÉPINGLÉE AU SCROLL */}
+      <ServicesHorizontalRail onServiceClick={handleServiceClick} />
 
       {/* 3. SPLIT-FLAP & GLOBE TELEMETRY PANEL */}
       <SplitFlapAcademicBoard onSelectUnit={selectUnit} />
