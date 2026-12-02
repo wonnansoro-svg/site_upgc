@@ -1,31 +1,10 @@
 import React from 'react';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { CONTACT, SITE } from '../../content/site';
 import { LineReveal } from '../ui/LineReveal';
 import { PillButton } from '../ui/PillButton';
 import { DraftBadge } from '../ui/DraftBadge';
-
-/** Carte stylisée du campus (illustrative). */
-const CampusMap: React.FC = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full" role="img" aria-label="Plan stylisé du campus de Dohkaha">
-    <rect width="400" height="300" fill="#DCEBF5" />
-    <path d="M0 210 C 90 190, 160 240, 400 200" stroke="#FFFFFF" strokeWidth="14" fill="none" />
-    <text x="300" y="192" fontSize="9" fill="#57534E" fontFamily="sans-serif">Route d'Abidjan</text>
-    <path d="M200 205 L200 60" stroke="#FFFFFF" strokeWidth="8" />
-    <rect x="160" y="40" width="80" height="34" rx="4" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.5" />
-    <rect x="80" y="90" width="60" height="40" rx="4" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.5" />
-    <rect x="260" y="90" width="70" height="44" rx="4" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.5" />
-    <path d="M160 160 a 40 40 0 0 1 80 0 z" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.5" />
-    <rect x="290" y="230" width="80" height="50" rx="4" fill="#3E9B5C" />
-    {[[60, 60], [120, 170], [330, 60], [40, 150], [360, 150]].map(([x, y]) => (
-      <circle key={`${x}-${y}`} cx={x} cy={y} r="9" fill="#1F5C3A" />
-    ))}
-    <circle cx="200" cy="120" r="12" fill="#F77F00" />
-    <circle cx="200" cy="120" r="22" fill="none" stroke="#F77F00" strokeWidth="2" opacity="0.5" />
-    <text x="218" y="124" fontSize="11" fontWeight="700" fill="#0A0A0A" fontFamily="sans-serif">UPGC</text>
-  </svg>
-);
 
 export const Contact: React.FC = () => {
   const { t } = useLocale();
@@ -79,8 +58,30 @@ export const Contact: React.FC = () => {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.4)]">
-            <CampusMap />
+          <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-[#DCEBF5] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.4)]">
+            {/* Carte chargée seulement à l'approche de la section (loading="lazy") */}
+            <iframe
+              src={CONTACT.mapEmbed}
+              title={t({ fr: "Localisation de l'Université Peleforo Gon Coulibaly sur Google Maps", en: 'Peleforo Gon Coulibaly University on Google Maps' })}
+              className="absolute inset-0 w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-[#44403C] tabular-nums">
+              {SITE.city}, {t(SITE.country)} · {SITE.coords.lat.toFixed(4)}° N, {Math.abs(SITE.coords.lng).toFixed(4)}° O
+            </p>
+            <a
+              href={CONTACT.directions}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00703C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005A30] transition-colors"
+            >
+              <Navigation className="w-4 h-4" aria-hidden="true" />
+              {t({ fr: 'Itinéraire', en: 'Get directions' })}
+            </a>
           </div>
         </div>
       </div>

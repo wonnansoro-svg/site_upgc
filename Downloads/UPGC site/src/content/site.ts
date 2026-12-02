@@ -15,7 +15,7 @@ export const SITE = {
   phone: OFFICIAL_CONTACTS.phonesGeneral[0],
   email: OFFICIAL_CONTACTS.email,
   address: OFFICIAL_CONTACTS.address,
-  coords: { lat: 9.458, lng: -5.6296 },
+  coords: { lat: 9.430829, lng: -5.646014 }, // position Google Maps officielle de l'université
   presidentName: GOVERNANCE_DATA.presidency[0].holder,
   presidentRole: L("Présidente de l'Université", 'President of the University'),
 };
@@ -131,6 +131,10 @@ export const BUILDING = {
 /* ---------- CONTACT ---------- */
 export const CONTACT = {
   title: L('Venez\nnous voir.', 'Come and\nsee us.'),
+  /** Carte Google Maps officielle (fiche « Université PELEFORO GON COULIBALY »). */
+  mapEmbed:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15743.569932713786!2d-5.646014052420855!3d9.430829431167792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfb5c98585727359%3A0x50e6c2aaf330ddab!2sUniversit%C3%A9%20PELEFORO%20GON%20COULIBALY!5e0!3m2!1sfr!2sci!4v1796253167628!5m2!1sfr!2sci',
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=9.430829,-5.646014',
   address: OFFICIAL_CONTACTS.address,
   phones: [
     { label: L('Standard', 'Switchboard'), value: OFFICIAL_CONTACTS.phonesGeneral[0] },
