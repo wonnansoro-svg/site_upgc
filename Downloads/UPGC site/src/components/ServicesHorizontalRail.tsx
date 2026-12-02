@@ -1,13 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { ArrowRight, Lock, Unlock } from 'lucide-react';
 import { DIGITAL_SERVICES, DigitalServiceCard } from '../data/upgcCatalog';
 import { PortalTab } from '../types/upgc';
@@ -47,20 +41,17 @@ const ServiceCard: React.FC<{
   onFocus?: () => void;
   className?: string;
 }> = ({ service, idx, total, onClick, onFocus, className = '' }) => {
-  const shouldReduce = useReducedMotion();
   const { t } = useLocale();
   const theme = CARD_THEMES[idx % CARD_THEMES.length];
   const number = String(idx + 1).padStart(2, '0');
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={onClick}
       onFocus={onFocus}
-      whileHover={shouldReduce ? undefined : { y: -10, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
       style={{ backgroundColor: theme.bg, color: theme.text }}
-      className={`group relative shrink-0 text-left rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFD42A] ${className}`}
+      className={`group relative shrink-0 text-left rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-2.5 ${idx % 2 === 0 ? 'motion-safe:hover:-rotate-[0.6deg]' : 'motion-safe:hover:rotate-[0.6deg]'} focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFD42A] ${className}`}
     >
       {/* Numéro géant en filigrane */}
       <span
@@ -115,7 +106,7 @@ const ServiceCard: React.FC<{
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
       </span>
-    </motion.button>
+    </button>
   );
 };
 
@@ -163,7 +154,6 @@ export const ServicesHorizontalRail: React.FC<{
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
-  const distanceMV = useMotionValue(0);
   const total = DIGITAL_SERVICES.length;
 
   // Mesure la longueur de défilement horizontal nécessaire
@@ -175,26 +165,41 @@ export const ServicesHorizontalRail: React.FC<{
       if (!track || !viewport) return;
       const d = Math.max(0, track.scrollWidth - viewport.clientWidth);
       setDistance(d);
-      distanceMV.set(d);
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (trackRef.current) ro.observe(trackRef.current);
     if (viewportRef.current) ro.observe(viewportRef.current);
     return () => ro.disconnect();
-  }, [pinned, distanceMV]);
+  }, [pinned]);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  });
-  const rawX = useTransform([scrollYProgress, distanceMV], ([p, d]: number[]) => -p * d);
-  const x = useSpring(rawX, { stiffness: 140, damping: 30, mass: 0.4 });
-  const progressScale = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-
-  useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    setActiveIdx(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
-  });
+  // Défilement horizontal piloté par GSAP (même moteur que le reste du site)
+  const progressRef = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      if (!pinned || distance === 0) return;
+      gsap.to(trackRef.current, {
+        x: -distance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.4,
+          onUpdate: (self) => {
+            const idx = Math.min(total - 1, Math.max(0, Math.floor(self.progress * total)));
+            setActiveIdx((prev) => (prev === idx ? prev : idx));
+          },
+        },
+      });
+      gsap.fromTo(progressRef.current, { scaleX: 0 }, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
+      });
+    },
+    { dependencies: [pinned, distance, total], revertOnUpdate: true }
+  );
 
   // Navigation clavier : amène la carte focalisée dans le champ
   const focusCard = (idx: number) => {
@@ -250,9 +255,8 @@ export const ServicesHorizontalRail: React.FC<{
         </div>
 
         <div ref={viewportRef} className="relative flex-1 flex items-stretch py-5 min-h-0">
-          <motion.div
+          <div
             ref={trackRef}
-            style={{ x }}
             className="flex h-full items-center gap-5 pl-[max(1rem,calc((100vw-80rem)/2+2rem))] pr-[8vw] will-change-transform"
           >
             {DIGITAL_SERVICES.map((service, idx) => (
@@ -266,14 +270,14 @@ export const ServicesHorizontalRail: React.FC<{
                 className="w-[320px] lg:w-[360px] h-full max-h-[470px] min-h-[300px]"
               />
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Barre de progression */}
         <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex items-center gap-4">
           <div className="flex-1 h-[3px] bg-white/10 rounded-full overflow-hidden">
-            <motion.div
-              style={{ scaleX: progressScale }}
+            <div
+              ref={progressRef}
               className="h-full origin-left bg-gradient-to-r from-[#F77F00] via-[#FFFFFF] to-[#009E60]"
             />
           </div>

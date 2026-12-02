@@ -30,7 +30,7 @@ export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
 
   useEffect(() => {
     if (reduced) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1.1, smoothWheel: true, autoRaf: false });
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

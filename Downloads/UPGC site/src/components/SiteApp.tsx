@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { X } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleProvider';
@@ -26,9 +26,13 @@ import { News } from './sections/News';
 import { Admissions } from './sections/Admissions';
 import { Contact } from './sections/Contact';
 import { ServicesHorizontalRail } from './ServicesHorizontalRail';
-import { ApplyPage } from './pages/ApplyPage';
-import { NewsDetail, ProgramDetail } from './pages/DetailPages';
 import { preloadScenes } from './three/preload';
+
+// Pages secondaires : téléchargées seulement quand on les ouvre (formulaire, zod, react-hook-form…)
+const ApplyPage = lazy(() => import('./pages/ApplyPage').then((m) => ({ default: m.ApplyPage })));
+const ProgramDetail = lazy(() => import('./pages/DetailPages').then((m) => ({ default: m.ProgramDetail })));
+const NewsDetail = lazy(() => import('./pages/DetailPages').then((m) => ({ default: m.NewsDetail })));
+const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
 export interface SiteAppProps {
   onOpenPortal: (tab?: PortalTab) => void;
@@ -160,9 +164,11 @@ export const SiteApp: React.FC<SiteAppProps> = ({ onOpenPortal }) => {
             <Contact />
           </main>
         )}
-        {route.name === 'program' && <ProgramDetail slug={route.slug} onBack={() => goSection('formations')} onApply={goApply} />}
-        {route.name === 'news' && <NewsDetail slug={route.slug} onBack={() => goSection('actualites')} />}
-        {route.name === 'apply' && <ApplyPage onBack={goHome} />}
+        <Suspense fallback={<PageFallback />}>
+          {route.name === 'program' && <ProgramDetail slug={route.slug} onBack={() => goSection('formations')} onApply={goApply} />}
+          {route.name === 'news' && <NewsDetail slug={route.slug} onBack={() => goSection('actualites')} />}
+          {route.name === 'apply' && <ApplyPage onBack={goHome} />}
+        </Suspense>
       </div>
 
       <Footer onNavigate={goSection} onApply={goApply} />

@@ -6,11 +6,11 @@ import {
 } from '../types/upgc';
 
 export const UPGC_ASSETS = {
-  heroCampus: '/images/hero_upgc_campus_1796172028845.jpg',
-  logo: '/logo-upgc.png',
-  sciencesLab: '/images/ufr_sciences_lab_1796172029321.jpg',
-  igaField: '/images/ufr_iga_agropastoral_1796172030896.jpg',
-  libraryRoom: '/images/library_upgc_reading_1796172028816.jpg',
+  heroCampus: '/images/hero_upgc_campus_1796172028845.webp',
+  logo: '/logo-upgc-160.webp',
+  sciencesLab: '/images/ufr_sciences_lab_1796172029321.webp',
+  igaField: '/images/ufr_iga_agropastoral_1796172030896.webp',
+  libraryRoom: '/images/library_upgc_reading_1796172028816.webp',
 } as const;
 
 export const OFFICIAL_STATS = [

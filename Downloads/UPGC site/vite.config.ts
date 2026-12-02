@@ -33,7 +33,27 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    // Pré-compile les grosses dépendances dès le démarrage du serveur de développement :
+    // sans cela, Vite les découvre en cours de navigation et recharge la page.
+    optimizeDeps: {
+      include: [
+        'three',
+        '@react-three/fiber',
+        '@react-three/drei',
+        'gsap',
+        'gsap/ScrollTrigger',
+        'gsap/SplitText',
+        '@gsap/react',
+        'lenis',
+        'topojson-client',
+        'lucide-react',
+      ],
+    },
     server: {
+      // Transforme à l'avance les modules de la page d'accueil et des scènes 3D.
+      warmup: {
+        clientFiles: ['./src/main.tsx', './src/components/SiteApp.tsx', './src/components/three/*.tsx'],
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
