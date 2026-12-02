@@ -38,6 +38,34 @@ export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
     };
   }, [reduced]);
 
+  /* Recalcule les positions de déclenchement de GSAP dès que la hauteur de la page change
+     (filtres, changement de langue, polices, images, sections qui mesurent leur hauteur…).
+     Sans cela, les animations situées plus bas se déclenchent au mauvais endroit, voire jamais,
+     et les sections épinglées ne s'épinglent plus. */
+  useEffect(() => {
+    let timer = 0;
+    let lastHeight = document.documentElement.scrollHeight;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        lastHeight = document.documentElement.scrollHeight;
+      }, 150);
+    };
+    const ro = new ResizeObserver(() => {
+      // ignore les variations infimes, et évite une boucle avec les espaces créés par les épinglages
+      if (Math.abs(document.documentElement.scrollHeight - lastHeight) > 2) refresh();
+    });
+    ro.observe(document.body);
+    void document.fonts.ready.then(refresh);
+    window.addEventListener('load', refresh);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('load', refresh);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const scrollTo = useCallback<LenisContextValue['scrollTo']>((target, opts) => {
     const offset = opts?.offset ?? 0;
     const lenis = lenisRef.current;
