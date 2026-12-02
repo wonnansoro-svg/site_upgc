@@ -1,7 +1,7 @@
 /* Campus en 3D isométrique. La maquette est illustrative (pas un relevé du campus réel).
    [À VALIDER] capacités, horaires et chiffres des points d'intérêt. */
 import { L } from '../i18n/LocaleProvider';
-import type { CampusZone } from '../types';
+import type { CampusZone, Localized, Vec3 } from '../types';
 
 export const CAMPUS_COPY = {
   eyebrow: L('Le campus de Dohkaha', 'The Dohkaha campus'),
@@ -52,4 +52,25 @@ export const CAMPUS_ZONES: CampusZone[] = [
     cameraTarget: [0, 0, 12], zoom: 40,
     hotspots: [{ id: 'stade', position: [0, 1, 12], label: L('Terrain multisport', 'Multi-sport field'), stat: L('Ouvert tous les jours', 'Open daily'), draft: true }],
   },
+];
+
+/** Panneaux posés sur les toits de la maquette (position = pied du panneau). */
+export interface CampusSign {
+  id: string;
+  label: Localized;
+  position: Vec3;
+  color: string;
+}
+
+export const CAMPUS_SIGNS: CampusSign[] = [
+  { id: 'presidence', label: L('Présidence', 'Presidency'), position: [0, 2.72, -1], color: '#00703C' },
+  { id: 'ufr-bio', label: L('UFR Sciences Biologiques', 'Biological Sciences'), position: [-6, 1.92, -4], color: '#F77F00' },
+  { id: 'ufr-soc', label: L('UFR Sciences Sociales', 'Social Sciences'), position: [-6, 1.92, -1], color: '#00703C' },
+  { id: 'ufr-med', label: L('UFR Médecine', 'Medicine'), position: [-9.5, 2.72, -2.5], color: '#3AA8DC' },
+  { id: 'bu', label: L('Bibliothèque', 'Library'), position: [6, 3.12, -3], color: '#3AA8DC' },
+  { id: 'labo', label: L('Laboratoire Karité', 'Shea Lab'), position: [7, 1.72, 5], color: '#00703C' },
+  { id: 'amphi', label: L('Grand amphithéâtre', 'Main lecture hall'), position: [-1, 1.92, 6], color: '#F77F00' },
+  { id: 'residences', label: L('Résidences', 'Residences'), position: [-8, 2.32, 4], color: '#44403C' },
+  { id: 'resto', label: L('Restaurant U', 'Dining hall'), position: [-4.6, 1.12, 5.4], color: '#F77F00' },
+  { id: 'sport', label: L('Complexe sportif', 'Sports grounds'), position: [3.8, 0, 12], color: '#00703C' },
 ];

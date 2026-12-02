@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLocale } from '../../i18n/LocaleProvider';
-import { CAMPUS_COPY, CAMPUS_ZONES } from '../../content/campus';
+import { CAMPUS_COPY, CAMPUS_SIGNS, CAMPUS_ZONES } from '../../content/campus';
 import { UI } from '../../content/site';
 import { useLiteMode, useNearViewport } from '../../hooks/useLiteMode';
 import { useIsMobile } from '../../hooks/useReducedMotion';
@@ -138,6 +138,7 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
                   target={zone.cameraTarget}
                   zoom={zone.zoom}
                   hotspots={zone.hotspots.map((h) => ({ id: h.id, position: h.position, label: t(h.label), stat: h.stat ? t(h.stat) : undefined }))}
+                  signs={CAMPUS_SIGNS.map((s) => ({ id: s.id, text: t(s.label), position: s.position, color: s.color }))}
                 />
               </Suspense>
             )}

@@ -33,6 +33,12 @@ export const Building: React.FC = () => {
       // Les mots géants glissent derrière et devant le bâtiment
       gsap.fromTo('[data-word-top]', { xPercent: -15 }, { xPercent: 10, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom bottom', scrub: true } });
       gsap.fromTo('[data-word-bottom]', { xPercent: 15 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom bottom', scrub: true } });
+      // Pendant la vue éclatée, les mots géants s'estompent pour laisser lire les étiquettes des étages
+      gsap.fromTo(
+        '[data-word-top], [data-word-bottom]',
+        { opacity: 1 },
+        { opacity: 0.12, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: '52% bottom', end: '72% bottom', scrub: true } }
+      );
     },
     { scope: sectionRef, dependencies: [lite] }
   );
@@ -76,7 +82,7 @@ export const Building: React.FC = () => {
         <div className="absolute inset-0 z-10">
           {near && (
             <Suspense fallback={null}>
-              <BuildingScene progressRef={progressRef} floors={BUILDING.floors.map((f) => ({ number: f.number, label: t(f.label) }))} />
+              <BuildingScene progressRef={progressRef} floors={BUILDING.floors.map((f) => ({ number: f.number, label: t(f.label), detail: t(f.detail) }))} />
             </Suspense>
           )}
         </div>

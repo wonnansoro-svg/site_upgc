@@ -4,6 +4,7 @@ import { OrthographicCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { ScreenProjector } from './ScreenProjector';
+import { useTextTexture } from './textTexture';
 
 /* Maquette d'architecte low-poly du campus (illustrative). Couleurs : bâtiments blancs/gris,
    arbres vert sapin, accents aux couleurs UPGC (orange, vert, bleu ciel). */
@@ -22,11 +23,46 @@ export interface SceneHotspot {
   stat?: string;
 }
 
+export interface SceneSign {
+  id: string;
+  text: string;
+  position: Vec3;
+  color: string;
+}
+
 export interface CampusSceneProps {
   target: Vec3;
   zoom: number;
   hotspots: SceneHotspot[];
+  signs: SceneSign[];
 }
+
+const SIGN_H = 0.42;
+
+/** Panneau de nom posé sur le toit, tourné face à la caméra isométrique. */
+const BuildingSign: React.FC<SceneSign> = ({ text, position, color }) => {
+  const { texture, aspect } = useTextTexture(text, { background: color, color: '#FFFFFF', size: 72, accent: '#FFFFFF33' });
+  const w = SIGN_H * aspect;
+  const postH = 0.22;
+  return (
+    <group position={position} rotation={[0, Math.PI / 4, 0]}>
+      {[-w * 0.35, w * 0.35].map((x) => (
+        <mesh key={x} position={[x, postH / 2, -0.02]}>
+          <boxGeometry args={[0.05, postH, 0.05]} />
+          <meshStandardMaterial color="#57534E" />
+        </mesh>
+      ))}
+      <mesh position={[0, postH + SIGN_H / 2, -0.03]} castShadow>
+        <boxGeometry args={[w + 0.04, SIGN_H + 0.04, 0.04]} />
+        <meshStandardMaterial color="#1C1917" />
+      </mesh>
+      <mesh position={[0, postH + SIGN_H / 2, 0]}>
+        <planeGeometry args={[w, SIGN_H]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
 
 interface BuildingProps {
   position: Vec3;
@@ -314,7 +350,7 @@ const CampusModel: React.FC = () => (
   </>
 );
 
-export const CampusScene: React.FC<CampusSceneProps> = ({ target, zoom, hotspots }) => {
+export const CampusScene: React.FC<CampusSceneProps> = ({ target, zoom, hotspots, signs }) => {
   const hotspotEls = useRef<(HTMLDivElement | null)[]>([]);
   return (
     <div className="relative w-full h-full">
@@ -327,6 +363,9 @@ export const CampusScene: React.FC<CampusSceneProps> = ({ target, zoom, hotspots
           <orthographicCamera attach="shadow-camera" args={[-20, 20, 20, -20, 0.1, 60]} />
         </directionalLight>
         <CampusModel />
+        {signs.map((s) => (
+          <BuildingSign key={s.id} {...s} />
+        ))}
         <ScreenProjector items={hotspots} targets={hotspotEls} />
       </Canvas>
       {/* Points d'intérêt : HTML ordinaire par-dessus le canvas */}
