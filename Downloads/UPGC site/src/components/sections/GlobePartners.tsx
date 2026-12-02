@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { loadGlobe } from '../three/preload';
+import { SceneBoundary, loadGlobe } from '../three/preload';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { INTERNATIONAL_COPY, PARTNERS } from '../../content/partners';
 import { SITE, UI } from '../../content/site';
@@ -75,6 +75,7 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
           {/* Globe */}
           <div className="lg:col-span-5 order-1 lg:order-2 aspect-square max-h-[600px] w-full mx-auto">
             {near && !lite ? (
+              <SceneBoundary fallback={<div className="w-full h-full rounded-full border border-white/15 bg-[radial-gradient(circle_at_35%_30%,#1b1b1b,#050505_70%)]" aria-hidden="true" />}>
               <Suspense fallback={<div className="w-full h-full rounded-full border border-white/10 bg-[radial-gradient(circle_at_35%_30%,#123247,#050505_70%)] animate-pulse" aria-hidden="true" />}>
                 <Globe
                   origin={{ ...SITE.coords, label: `${SITE.acronym} · ${SITE.city}` }}
@@ -86,6 +87,7 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
                   dragHint={t({ fr: 'Faites tourner le globe', en: 'Drag to spin the globe' })}
                 />
               </Suspense>
+              </SceneBoundary>
             ) : (
               <div className="w-full h-full rounded-full border border-white/15 bg-[radial-gradient(circle_at_35%_30%,#1b1b1b,#050505_70%)]" aria-hidden="true" />
             )}

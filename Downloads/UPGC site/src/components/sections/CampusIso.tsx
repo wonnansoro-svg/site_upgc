@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useRef, useState } from 'react';
-import { SceneLoader, loadCampusScene } from '../three/preload';
+import { SceneBoundary, SceneFallback, SceneLoader, loadCampusScene } from '../three/preload';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -134,6 +134,7 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
         <div className="relative flex-1 h-full min-w-0">
           <div className="absolute inset-0">
             {near && (
+              <SceneBoundary fallback={<SceneFallback image="/images/hero_upgc_campus_1796172028845.jpg" message={t({ fr: "Maquette 3D indisponible sur cet appareil", en: "3D model unavailable on this device" })} />}>
               <Suspense fallback={<SceneLoader label={t({ fr: 'Chargement de la maquette 3D…', en: 'Loading 3D model…' })} />}>
                 <CampusScene
                   target={zone.cameraTarget}
@@ -142,6 +143,7 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
                   signs={CAMPUS_SIGNS.map((s) => ({ id: s.id, text: t(s.label), position: s.position, color: s.color }))}
                 />
               </Suspense>
+              </SceneBoundary>
             )}
           </div>
 

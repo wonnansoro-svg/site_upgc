@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useRef } from 'react';
-import { SceneLoader, loadBuildingScene } from '../three/preload';
+import { SceneBoundary, SceneFallback, SceneLoader, loadBuildingScene } from '../three/preload';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -82,9 +82,11 @@ export const Building: React.FC = () => {
 
         <div className="absolute inset-0 z-10">
           {near && (
+            <SceneBoundary fallback={<SceneFallback image="/images/library_upgc_reading_1796172028816.jpg" message={t({ fr: "Maquette 3D indisponible sur cet appareil", en: "3D model unavailable on this device" })} />}>
             <Suspense fallback={<SceneLoader label={t({ fr: 'Chargement de la maquette 3D…', en: 'Loading 3D model…' })} />}>
               <BuildingScene progressRef={progressRef} floors={BUILDING.floors.map((f) => ({ number: f.number, label: t(f.label), detail: t(f.detail) }))} />
             </Suspense>
+            </SceneBoundary>
           )}
         </div>
 
