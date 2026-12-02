@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useRef } from 'react';
+import { SceneLoader, loadBuildingScene } from '../three/preload';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,14 +11,14 @@ import { LineReveal } from '../ui/LineReveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const BuildingScene = lazy(() => import('../three/BuildingScene'));
+const BuildingScene = lazy(loadBuildingScene);
 
 export const Building: React.FC = () => {
   const { t } = useLocale();
   const lite = useLiteMode();
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
-  const [nearRef, near] = useNearViewport<HTMLDivElement>('600px');
+  const [nearRef, near] = useNearViewport<HTMLDivElement>('150% 0px');
 
   useGSAP(
     () => {
@@ -81,7 +82,7 @@ export const Building: React.FC = () => {
 
         <div className="absolute inset-0 z-10">
           {near && (
-            <Suspense fallback={null}>
+            <Suspense fallback={<SceneLoader label={t({ fr: 'Chargement de la maquette 3D…', en: 'Loading 3D model…' })} />}>
               <BuildingScene progressRef={progressRef} floors={BUILDING.floors.map((f) => ({ number: f.number, label: t(f.label), detail: t(f.detail) }))} />
             </Suspense>
           )}

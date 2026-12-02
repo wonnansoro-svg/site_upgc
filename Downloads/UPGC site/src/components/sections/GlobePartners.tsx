@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { loadGlobe } from '../three/preload';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { INTERNATIONAL_COPY, PARTNERS } from '../../content/partners';
 import { SITE, UI } from '../../content/site';
@@ -10,7 +11,7 @@ import { PillButton } from '../ui/PillButton';
 import { DraftBadge } from '../ui/DraftBadge';
 import { StudentCard } from '../ui/StudentCard';
 
-const Globe = lazy(() => import('../three/Globe'));
+const Globe = lazy(loadGlobe);
 
 export interface GlobePartnersProps {
   onSeeProgram: () => void;
@@ -21,7 +22,7 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
   const lite = useLiteMode();
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
-  const [nearRef, near] = useNearViewport<HTMLElement>('500px');
+  const [nearRef, near] = useNearViewport<HTMLElement>('150% 0px');
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   // Dès que le visiteur explore lui-même (globe tourné, université cliquée), on arrête le défilement automatique

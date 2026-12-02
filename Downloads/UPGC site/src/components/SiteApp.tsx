@@ -28,6 +28,7 @@ import { Contact } from './sections/Contact';
 import { ServicesHorizontalRail } from './ServicesHorizontalRail';
 import { ApplyPage } from './pages/ApplyPage';
 import { NewsDetail, ProgramDetail } from './pages/DetailPages';
+import { preloadScenes } from './three/preload';
 
 export interface SiteAppProps {
   onOpenPortal: (tab?: PortalTab) => void;
@@ -133,7 +134,12 @@ export const SiteApp: React.FC<SiteAppProps> = ({ onOpenPortal }) => {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:rounded-full">
         {t({ fr: 'Aller au contenu', en: 'Skip to content' })}
       </a>
-      <Preloader onDone={() => setReady(true)} />
+      <Preloader
+        onDone={() => {
+          setReady(true);
+          preloadScenes(); // télécharge la 3D en arrière-plan pendant que le visiteur regarde le hero
+        }}
+      />
       <Cursor />
       <Header onNavigate={goSection} onOpenPortal={() => onOpenPortal('overview')} onApply={goApply} onHome={goHome} />
 

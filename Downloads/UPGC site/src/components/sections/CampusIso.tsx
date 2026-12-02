@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useRef, useState } from 'react';
+import { SceneLoader, loadCampusScene } from '../three/preload';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,7 +15,7 @@ import { LineReveal } from '../ui/LineReveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const CampusScene = lazy(() => import('../three/CampusScene'));
+const CampusScene = lazy(loadCampusScene);
 
 export interface CampusIsoProps {
   onDiscover: (zoneId: string) => void;
@@ -51,7 +52,7 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
   const mobile = useIsMobile();
   const { scrollTo } = useLenis();
   const sectionRef = useRef<HTMLElement>(null);
-  const [nearRef, near] = useNearViewport<HTMLDivElement>('600px');
+  const [nearRef, near] = useNearViewport<HTMLDivElement>('150% 0px');
   const [active, setActive] = useState(0);
   const zone = CAMPUS_ZONES[active];
   const simple = lite || mobile;
@@ -133,7 +134,7 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
         <div className="relative flex-1 h-full min-w-0">
           <div className="absolute inset-0">
             {near && (
-              <Suspense fallback={<div className="w-full h-full bg-[#F1EEE6]" />}>
+              <Suspense fallback={<SceneLoader label={t({ fr: 'Chargement de la maquette 3D…', en: 'Loading 3D model…' })} />}>
                 <CampusScene
                   target={zone.cameraTarget}
                   zoom={zone.zoom}

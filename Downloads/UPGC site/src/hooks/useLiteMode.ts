@@ -13,38 +13,33 @@ interface NavigatorWithHints extends Navigator {
   deviceMemory?: number;
 }
 
-function detectSlowDevice(): boolean {
+/**
+ * Décidé UNE SEULE FOIS au chargement de la page : si le mode changeait pendant la visite
+ * (le réseau fluctue souvent), des sections perdraient leurs animations en cours de route.
+ * Seuls les cas vraiment contraints passent en mode allégé :
+ * - économiseur de données activé ;
+ * - connexion 2G (« 3g » ne suffit pas : Chrome l'annonce dès 270 ms de latence,
+ *   ce qui est courant et n'empêche pas d'afficher la 3D) ;
+ * - appareil avec 1 Go de mémoire ou moins ;
+ * - `?lite=1` dans l'URL (pour tester).
+ */
+function detectLiteOnce(): boolean {
   if (typeof navigator === 'undefined') return false;
+  if (new URLSearchParams(window.location.search).has('lite')) return true;
   const nav = navigator as NavigatorWithHints;
   const conn = nav.connection;
   if (conn?.saveData) return true;
-  if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return true;
-  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) return true;
+  if (conn?.effectiveType && ['slow-2g', '2g'].includes(conn.effectiveType)) return true;
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 1) return true;
   return false;
 }
 
-/**
- * Mode allégé : connexion lente, économiseur de données, appareil peu puissant
- * ou animations réduites → pas de 3D ni de séquences lourdes.
- * `?lite=1` dans l'URL force le mode (pratique pour tester).
- */
+const LITE_AT_LOAD = detectLiteOnce();
+
+/** Mode allégé (pas de 3D ni de séquences lourdes) : appareil/réseau très limité, ou animations réduites. */
 export function useLiteMode(): boolean {
   const reduced = useReducedMotion();
-  const [slow, setSlow] = useState(() => {
-    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('lite')) {
-      return true;
-    }
-    return detectSlowDevice();
-  });
-
-  useEffect(() => {
-    const conn = (navigator as NavigatorWithHints).connection;
-    const onChange = () => setSlow(detectSlowDevice());
-    conn?.addEventListener?.('change', onChange);
-    return () => conn?.removeEventListener?.('change', onChange);
-  }, []);
-
-  return slow || reduced;
+  return LITE_AT_LOAD || reduced;
 }
 
 /** Devient true (une seule fois) quand l'élément approche de l'écran : sert à charger la 3D à la demande. */
