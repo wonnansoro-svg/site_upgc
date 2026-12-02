@@ -24,14 +24,22 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
   const [nearRef, near] = useNearViewport<HTMLElement>('500px');
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Dès que le visiteur explore lui-même (globe tourné, université cliquée), on arrête le défilement automatique
+  const [userControl, setUserControl] = useState(false);
   const partner = PARTNERS[idx];
   const cityLength = Math.max(...PARTNERS.map((p) => p.city.length));
 
   useEffect(() => {
-    if (paused || reduced) return;
+    if (paused || userControl || reduced) return;
     const id = window.setInterval(() => setIdx((i) => (i + 1) % PARTNERS.length), 3800);
     return () => window.clearInterval(id);
-  }, [paused, reduced]);
+  }, [paused, userControl, reduced]);
+
+  const selectPartner = (id: string) => {
+    const i = PARTNERS.findIndex((p) => p.id === id);
+    if (i >= 0) setIdx(i);
+    setUserControl(true);
+  };
 
   return (
     <section
@@ -64,14 +72,17 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
           </div>
 
           {/* Globe */}
-          <div className="lg:col-span-5 order-1 lg:order-2 aspect-square max-h-[560px] w-full mx-auto">
+          <div className="lg:col-span-5 order-1 lg:order-2 aspect-square max-h-[600px] w-full mx-auto">
             {near && !lite ? (
-              <Suspense fallback={null}>
+              <Suspense fallback={<div className="w-full h-full rounded-full border border-white/10 bg-[radial-gradient(circle_at_35%_30%,#123247,#050505_70%)] animate-pulse" aria-hidden="true" />}>
                 <Globe
-                  origin={SITE.coords}
-                  points={PARTNERS.map((p) => ({ id: p.id, lat: p.coords.lat, lng: p.coords.lng }))}
+                  origin={{ ...SITE.coords, label: `${SITE.acronym} · ${SITE.city}` }}
+                  points={PARTNERS.map((p) => ({ id: p.id, lat: p.coords.lat, lng: p.coords.lng, label: p.city, sublabel: p.name }))}
                   activeId={partner.id}
-                  density={mobile ? 1400 : 3200}
+                  onSelect={selectPartner}
+                  onInteract={() => setUserControl(true)}
+                  density={mobile ? 7000 : 16000}
+                  dragHint={t({ fr: 'Faites tourner le globe', en: 'Drag to spin the globe' })}
                 />
               </Suspense>
             ) : (
@@ -131,7 +142,7 @@ export const GlobePartners: React.FC<GlobePartnersProps> = ({ onSeeProgram }) =>
                   type="button"
                   role="tab"
                   aria-selected={i === idx}
-                  onClick={() => setIdx(i)}
+                  onClick={() => selectPartner(p.id)}
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${i === idx ? 'bg-[#F77F00] text-[#12100E]' : 'bg-white/10 text-white/70 hover:bg-white/20'}`}
                 >
                   {p.city}

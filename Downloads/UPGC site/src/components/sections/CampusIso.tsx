@@ -103,29 +103,21 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
 
   return (
     <section id="campus" ref={sectionRef} data-theme="light" className="relative bg-[#F1EEE6] text-[#0A0A0A]" style={{ height: `${CAMPUS_ZONES.length * 70 + 30}vh` }}>
-      <div ref={nearRef} className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute inset-0">
-          {near && (
-            <Suspense fallback={<div className="w-full h-full bg-[#F1EEE6]" />}>
-              <CampusScene
-                target={zone.cameraTarget}
-                zoom={zone.zoom}
-                hotspots={zone.hotspots.map((h) => ({ id: h.id, position: h.position, label: t(h.label), stat: h.stat ? t(h.stat) : undefined }))}
-              />
-            </Suspense>
-          )}
-        </div>
-
-        <div className="relative max-w-[90rem] mx-auto px-6 pt-32 pointer-events-none">{header}</div>
-
-        {/* Carte texte fixe à gauche */}
-        <div className="absolute left-6 lg:left-[max(1.5rem,calc((100vw-90rem)/2+1.5rem))] top-1/2 -translate-y-1/4 w-[min(380px,calc(100vw-3rem))]">
-          <div key={zone.id} className="bg-white/85 backdrop-blur-md rounded-3xl p-7 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.35)] animate-[fadeUp_.5s_ease-out]">
-            <p className="font-condensed text-5xl text-[#F77F00] leading-none">{zone.number}</p>
-            <h3 className="font-grotesk text-2xl font-normal mt-3">{t(zone.title)}</h3>
+      <div ref={nearRef} className="sticky top-0 h-screen overflow-hidden flex">
+        {/* Colonne de texte à gauche : le titre et la carte ne se superposent plus à la maquette */}
+        <aside className="relative z-10 shrink-0 w-[clamp(340px,34vw,480px)] h-full flex flex-col justify-center gap-5 pt-24 pb-24 pl-6 lg:pl-[max(1.5rem,calc((100vw-90rem)/2+1.5rem))] pr-6 bg-[#F1EEE6]">
+          {/* fondu vers la maquette */}
+          <span className="pointer-events-none absolute top-0 bottom-0 -right-16 w-16 bg-gradient-to-r from-[#F1EEE6] to-transparent" aria-hidden="true" />
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#00703C]">{t(CAMPUS_COPY.eyebrow)}</p>
+            <LineReveal text={t(CAMPUS_COPY.title)} className="font-condensed uppercase text-[clamp(2.5rem,4.6vw,4.75rem)] leading-[0.9] mt-2" />
+          </div>
+          <div key={zone.id} className="bg-white rounded-3xl p-6 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.3)] animate-[fadeUp_.5s_ease-out]">
+            <p className="font-condensed text-4xl text-[#F77F00] leading-none">{zone.number}</p>
+            <h3 className="font-grotesk text-xl font-normal mt-2">{t(zone.title)}</h3>
             <p className="text-sm text-[#57534E] mt-2 leading-relaxed">{t(zone.description)}</p>
             {zone.hotspots.some((h) => h.draft) && <DraftBadge className="mt-3" />}
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
               <PillButton variant="green" size="sm" arrow onClick={() => onDiscover(zone.id)}>
                 {t(UI.discover)}
               </PillButton>
@@ -134,7 +126,22 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
               </PillButton>
             </div>
           </div>
-        </div>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#78716C]">{t(CAMPUS_COPY.illustrative)}</span>
+        </aside>
+
+        {/* Maquette 3D à droite */}
+        <div className="relative flex-1 h-full min-w-0">
+          <div className="absolute inset-0">
+            {near && (
+              <Suspense fallback={<div className="w-full h-full bg-[#F1EEE6]" />}>
+                <CampusScene
+                  target={zone.cameraTarget}
+                  zoom={zone.zoom}
+                  hotspots={zone.hotspots.map((h) => ({ id: h.id, position: h.position, label: t(h.label), stat: h.stat ? t(h.stat) : undefined }))}
+                />
+              </Suspense>
+            )}
+          </div>
 
         {/* Onglets numérotés */}
         <div className="absolute bottom-6 inset-x-0 flex justify-center px-4">
@@ -151,10 +158,11 @@ export const CampusIso: React.FC<CampusIsoProps> = ({ onDiscover }) => {
                 }`}
               >
                 <span className="font-mono">{z.number}</span>
-                <span className="hidden xl:inline"> · {t(z.title)}</span>
+                <span className="hidden 2xl:inline"> · {t(z.title)}</span>
               </button>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </section>
