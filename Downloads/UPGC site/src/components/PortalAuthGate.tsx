@@ -29,14 +29,14 @@ export const PortalAuthGate: React.FC<PortalAuthGateProps> = ({ onBackToShowcase
     <div className="min-h-[calc(100vh-4rem)] bg-[#FAF8F4] flex items-center justify-center p-4 sm:p-8">
       <div className="max-w-4xl w-full bg-white border border-[#E5E0D5] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Institutional Context */}
-        <div className="lg:col-span-5 bg-[#14532D] text-white p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#00703C] text-white p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3">
               <img
-                src={UPGC_ASSETS.calaoEmblem}
-                alt="Emblème UPGC"
+                src={UPGC_ASSETS.logo}
+                alt="Logo de l'Université Peleforo Gon Coulibaly"
                 referrerPolicy="no-referrer"
-                className="w-11 h-11 rounded-lg bg-white object-cover"
+                className="w-11 h-11 rounded-full bg-white object-contain p-0.5"
               />
               <div>
                 <p className="text-xs uppercase tracking-widest text-emerald-200">
@@ -103,7 +103,7 @@ export const PortalAuthGate: React.FC<PortalAuthGateProps> = ({ onBackToShowcase
                 type="button"
                 disabled={loading}
                 onClick={handleGoogleSignIn}
-                className="w-full min-h-[48px] px-5 py-3 bg-[#14532D] hover:bg-[#166534] disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
+                className="w-full min-h-[48px] px-5 py-3 bg-[#00703C] hover:bg-[#009E60] disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
               >
                 <span>
                   {loading

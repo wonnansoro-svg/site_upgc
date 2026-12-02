@@ -195,7 +195,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <ClipLineReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+              <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                 Environnement Numérique de Travail
               </p>
               <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -213,21 +213,21 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
               <TiltShowcaseCard
                 key={service.id}
                 onClick={() => handleServiceClick(service.id, service.portalTab)}
-                className="group text-left bg-[#FAF8F4] hover:bg-white border border-[#E5E0D5] hover:border-[#14532D] rounded-xl p-5 transition-colors flex flex-col justify-between"
+                className="group text-left bg-[#FAF8F4] hover:bg-white border border-[#E5E0D5] hover:border-[#00703C] rounded-xl p-5 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs text-[#78716C]">
                     <span>{service.subtitle}</span>
                     <span>{service.requiresAuth ? 'Accès membre' : 'Accès libre'}</span>
                   </div>
-                  <h3 className="text-lg font-serif font-semibold text-[#1C1917] group-hover:text-[#14532D] mt-2">
+                  <h3 className="text-lg font-serif font-semibold text-[#1C1917] group-hover:text-[#00703C] mt-2">
                     {service.name}
                   </h3>
                   <p className="text-sm text-[#57534E] mt-1.5 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#00703C]">
                   <span>Ouvrir le service</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                 </span>
@@ -245,7 +245,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <ClipLineReveal className="max-w-2xl">
-              <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+              <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                 Nos Offres de Formation
               </p>
               <h2 className="text-3xl font-serif font-semibold text-[#1C1917] mt-1 text-balance">
@@ -259,7 +259,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             <button
               type="button"
               onClick={() => setShowOrientationModal(true)}
-              className="shrink-0 px-4 py-2.5 border border-[#14532D] text-[#14532D] hover:bg-[#14532D] hover:text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+              className="shrink-0 px-4 py-2.5 border border-[#00703C] text-[#00703C] hover:bg-[#00703C] hover:text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
             >
               Critères d’orientation
             </button>
@@ -288,7 +288,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     <motion.span
                       layoutId="ufr-active-tab"
                       transition={{ duration: 0.22, ease: EASE_OUT }}
-                      className="absolute inset-0 bg-[#14532D] rounded-lg"
+                      className="absolute inset-0 bg-[#00703C] rounded-lg"
                     />
                   )}
                   <span className="relative z-10">{unit.shortName}</span>
@@ -333,13 +333,13 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
 
                   {selectedUnit.targetAudiences && (
                     <div className="pt-4 border-t border-[#E5E0D5]">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9A3412] mb-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#B35300] mb-2">
                         Publics éligibles (CFC)
                       </p>
                       <ul className="space-y-1.5 text-sm text-[#44403C]">
                         {selectedUnit.targetAudiences.map((aud) => (
                           <li key={aud} className="flex items-start gap-2">
-                            <span className="text-[#14532D] font-bold" aria-hidden="true">
+                            <span className="text-[#00703C] font-bold" aria-hidden="true">
                               ·
                             </span>
                             <span>{aud}</span>
@@ -371,7 +371,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                             onClick={() => setSelectedDept(dept)}
                             className={`relative w-full flex items-center justify-between text-left text-sm px-3 py-2 rounded-lg transition-colors ${
                               isDeptActive
-                                ? 'bg-[#14532D] text-white font-medium'
+                                ? 'bg-[#00703C] text-white font-medium'
                                 : 'text-[#1C1917] hover:bg-white border border-transparent hover:border-[#E5E0D5]'
                             }`}
                           >
@@ -387,7 +387,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                             </span>
                             <span
                               className={`text-[11px] font-medium shrink-0 ml-2 ${
-                                isDeptActive ? 'text-amber-200' : 'text-[#14532D]'
+                                isDeptActive ? 'text-amber-200' : 'text-[#00703C]'
                               }`}
                             >
                               {isDeptActive ? 'Actif' : 'LMD'}
@@ -423,13 +423,13 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       </h4>
                       <p className="text-xs text-[#78716C]">
                         Diffusion en temps réel · Filière ciblée :{' '}
-                        <span className="font-semibold text-[#14532D]">{activeDept}</span>
+                        <span className="font-semibold text-[#00703C]">{activeDept}</span>
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onOpenPortal('genie')}
-                      className="text-xs font-semibold text-[#14532D] hover:underline whitespace-nowrap"
+                      className="text-xs font-semibold text-[#00703C] hover:underline whitespace-nowrap"
                     >
                       Publier ou télécharger via Génie →
                     </button>
@@ -457,11 +457,11 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#78716C]">
                               <span>
                                 {res.department} · {res.level} ·{' '}
-                                <span className="uppercase font-medium text-[#9A3412]">
+                                <span className="uppercase font-medium text-[#B35300]">
                                   {res.resourceType}
                                 </span>
                                 {isMatchingDept && (
-                                  <span className="ml-2 text-[#14532D] font-semibold">
+                                  <span className="ml-2 text-[#00703C] font-semibold">
                                     · Filière sélectionnée
                                   </span>
                                 )}
@@ -493,7 +493,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <ClipLineReveal>
-              <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+              <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                 Affichage Officiel & Scolarité
               </p>
               <h2 className="text-3xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -524,7 +524,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       <motion.span
                         layoutId="communique-filter-pill"
                         transition={{ duration: 0.2, ease: EASE_OUT }}
-                        className="absolute inset-0 bg-[#14532D] rounded-md"
+                        className="absolute inset-0 bg-[#00703C] rounded-md"
                       />
                     )}
                     <span className="relative z-10">{f.label}</span>
@@ -551,7 +551,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                   className="bg-white border border-[#E5E0D5] rounded-xl p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <p className="text-xs font-semibold text-[#9A3412]">{comm.tag}</p>
+                    <p className="text-xs font-semibold text-[#B35300]">{comm.tag}</p>
                     <h3 className="text-base font-serif font-semibold text-[#1C1917] mt-2 leading-snug">
                       {comm.title}
                     </h3>
@@ -562,7 +562,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveCommunique(comm)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00703C] hover:underline"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>Consulter le communiqué</span>
@@ -571,7 +571,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       <button
                         type="button"
                         onClick={() => setActiveThesisForm('fiche')}
-                        className="text-xs font-medium text-[#9A3412] hover:underline"
+                        className="text-xs font-medium text-[#B35300] hover:underline"
                       >
                         Dossier de thèse →
                       </button>
@@ -591,7 +591,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <EditorialReveal>
             <div className="bg-[#FAF8F4] border border-[#E5E0D5] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-3">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                   <FlaskConical className="w-4 h-4" />
                   <span>Présentation du laboratoire karité · Inauguré le 09 novembre 2024</span>
                 </div>
@@ -620,7 +620,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7">
               <ClipLineReveal>
-                <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                   Recherche Scientifique & Innovation
                 </p>
                 <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -638,7 +638,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     whileHover={shouldReduce ? undefined : { y: -3 }}
                     className="bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl p-5"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#14532D]">{center.code}</p>
+                    <p className="font-mono text-xs font-semibold text-[#00703C]">{center.code}</p>
                     <h4 className="text-base font-serif font-semibold text-[#1C1917] mt-1">
                       {center.title}
                     </h4>
@@ -650,7 +650,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
 
             <EditorialReveal delay={0.1} className="lg:col-span-5">
               <div id="cooperation" className="bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl p-6">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                   <Globe className="w-4 h-4" />
                   <span>Coopération & Partenaires</span>
                 </div>
@@ -676,7 +676,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <ClipLineReveal>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                 <Video className="w-4 h-4" />
                 <span>Vidéothèque · À la une · Novembre Bleu 2026</span>
               </div>
@@ -700,7 +700,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <EditorialReveal className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                   Institution & Mémoire
                 </p>
                 <h2 className="text-3xl font-serif font-semibold text-[#1C1917] mt-1 text-balance">
@@ -728,7 +728,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                         ],
                       })
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00703C] hover:underline"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>Consulter le Décret - UPGC</span>
@@ -762,7 +762,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 <div className="divide-y divide-[#E5E0D5] bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl">
                   {GOVERNANCE_DATA.history.map((step) => (
                     <div key={step.year} className="p-5 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                      <span className="sm:col-span-3 font-mono text-sm font-semibold text-[#14532D] tabular-nums">
+                      <span className="sm:col-span-3 font-mono text-sm font-semibold text-[#00703C] tabular-nums">
                         {step.year}
                       </span>
                       <div className="sm:col-span-9">
@@ -786,7 +786,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       transition={{ duration: 0.18, ease: EASE_OUT }}
                       className="bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl p-5"
                     >
-                      <p className="text-xs text-[#9A3412] font-semibold">{item.role}</p>
+                      <p className="text-xs text-[#B35300] font-semibold">{item.role}</p>
                       <p className="text-sm font-semibold text-[#1C1917] mt-1">{item.holder}</p>
                       <p className="text-xs text-[#57534E] mt-1.5 leading-relaxed">{item.detail}</p>
                     </motion.div>
@@ -800,7 +800,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[#44403C]">
                     {GOVERNANCE_DATA.directions.map((dir) => (
                       <div key={dir} className="py-1 flex items-center gap-2">
-                        <span className="text-[#14532D]" aria-hidden="true">
+                        <span className="text-[#00703C]" aria-hidden="true">
                           ·
                         </span>
                         <span>{dir}</span>
@@ -832,7 +832,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                    <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                       Bibliothèque Numérique
                     </p>
                     <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -842,7 +842,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenPortal('bibliotheque')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14532D] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00703C] hover:underline"
                   >
                     <BookOpen className="w-4 h-4" />
                     <span>Réserver un ouvrage</span>
@@ -856,7 +856,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     value={libraryQuery}
                     onChange={(e) => setLibraryQuery(e.target.value)}
                     placeholder="Rechercher un ouvrage, un auteur ou une UFR..."
-                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#E5E0D5] rounded-lg focus:outline-none focus:border-[#14532D]"
+                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#E5E0D5] rounded-lg focus:outline-none focus:border-[#00703C]"
                   />
                 </div>
 
@@ -886,7 +886,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenPortal('bibliotheque')}
-                          className="px-3 py-1.5 text-xs font-medium bg-[#14532D] text-white rounded-lg hover:bg-[#166534]"
+                          className="px-3 py-1.5 text-xs font-medium bg-[#00703C] text-white rounded-lg hover:bg-[#009E60]"
                         >
                           Réserver
                         </button>
@@ -901,7 +901,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                   Agenda Campus
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -930,7 +930,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                         <motion.span
                           layoutId="news-filter-pill"
                           transition={{ duration: 0.2, ease: EASE_OUT }}
-                          className="absolute inset-0 bg-[#14532D] rounded-md"
+                          className="absolute inset-0 bg-[#00703C] rounded-md"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
@@ -958,7 +958,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                   >
                     <div>
                       <p className="text-xs text-[#78716C]">
-                        <span className="font-semibold text-[#14532D]">{item.category}</span>
+                        <span className="font-semibold text-[#00703C]">{item.category}</span>
                         <span className="mx-2" aria-hidden="true">
                           ·
                         </span>
@@ -987,7 +987,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <EditorialReveal className="lg:col-span-5 bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                   <GraduationCap className="w-4 h-4" />
                   <span>Scolarité Centrale</span>
                 </div>
@@ -1004,7 +1004,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenPortal('scolarite')}
-                  className="px-4 py-2.5 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] transition-colors"
+                  className="px-4 py-2.5 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] transition-colors"
                 >
                   Inscriptions & Réinscriptions
                 </button>
@@ -1023,7 +1023,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
               className="lg:col-span-7 bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl p-6 sm:p-8"
             >
               <div id="contacts">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                   <Users className="w-4 h-4" />
                   <span>Contacts · UPGC</span>
                 </div>
@@ -1032,14 +1032,14 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 </h2>
                 <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">Adresse officielle</p>
                       <p className="text-[#57534E]">{OFFICIAL_CONTACTS.address}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <Mail className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">E-mail</p>
                       <p className="text-[#57534E] font-mono text-xs mt-0.5">
@@ -1048,7 +1048,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <Phone className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">Standard & Accueil</p>
                       <p className="text-[#57534E] font-mono text-xs tabular-nums mt-0.5">
@@ -1057,7 +1057,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <Phone className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">Scolarité Centrale</p>
                       <p className="text-[#57534E] font-mono text-xs tabular-nums mt-0.5">
@@ -1066,7 +1066,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <Phone className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">Formation Continue (CFC)</p>
                       <p className="text-[#57534E] font-mono text-xs tabular-nums mt-0.5">
@@ -1075,7 +1075,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#14532D] mt-0.5 shrink-0" />
+                    <Phone className="w-4 h-4 text-[#00703C] mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-[#1C1917]">Antenne Abidjan</p>
                       <p className="text-[#57534E] font-mono text-xs tabular-nums mt-0.5">
@@ -1091,16 +1091,16 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
       </section>
 
       {/* QUIET INSTITUTIONAL FOOTER WITH USEFUL LINKS */}
-      <footer className="bg-[#1C1917] text-stone-300">
+      <footer className="bg-[#06301F] text-stone-300 border-t-4 border-[#F77F00]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-800">
             <div className="md:col-span-5 space-y-3">
               <div className="flex items-center gap-4">
                 <img
-                  src={UPGC_ASSETS.calaoEmblem}
-                  alt="Emblème UPGC"
+                  src={UPGC_ASSETS.logo}
+                  alt="Logo de l'Université Peleforo Gon Coulibaly"
                   referrerPolicy="no-referrer"
-                  className="w-11 h-11 rounded-lg object-cover bg-white"
+                  className="w-11 h-11 rounded-full object-contain p-0.5 bg-white"
                 />
                 <div>
                   <p className="font-serif text-lg font-semibold text-white">
@@ -1204,7 +1204,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                     {activeCommunique.tag}
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -1236,7 +1236,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       setActiveCommunique(null);
                       setActiveThesisForm('fiche');
                     }}
-                    className="px-3.5 py-2 border border-[#14532D] text-[#14532D] text-xs font-semibold rounded-lg hover:bg-[#FAF8F4]"
+                    className="px-3.5 py-2 border border-[#00703C] text-[#00703C] text-xs font-semibold rounded-lg hover:bg-[#FAF8F4]"
                   >
                     {activeCommunique.actionLabel}
                   </button>
@@ -1248,7 +1248,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                       setActiveCommunique(null);
                       setActiveThesisForm('projet');
                     }}
-                    className="px-3.5 py-2 border border-[#9A3412] text-[#9A3412] text-xs font-semibold rounded-lg hover:bg-[#FAF8F4]"
+                    className="px-3.5 py-2 border border-[#B35300] text-[#B35300] text-xs font-semibold rounded-lg hover:bg-[#FAF8F4]"
                   >
                     {activeCommunique.secondaryActionLabel}
                   </button>
@@ -1259,7 +1259,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     setActiveCommunique(null);
                     onOpenPortal('scolarite');
                   }}
-                  className="px-4 py-2 bg-[#14532D] text-white text-xs font-semibold rounded-lg hover:bg-[#166534]"
+                  className="px-4 py-2 bg-[#00703C] text-white text-xs font-semibold rounded-lg hover:bg-[#009E60]"
                 >
                   Accéder au Portail Scolarité
                 </button>
@@ -1288,7 +1288,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                     École Doctorale UPGC · Inscription 1ère année de thèse
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -1339,7 +1339,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveThesisForm(null)}
-                  className="px-4 py-2 bg-[#14532D] text-white text-xs font-semibold rounded-lg hover:bg-[#166534]"
+                  className="px-4 py-2 bg-[#00703C] text-white text-xs font-semibold rounded-lg hover:bg-[#009E60]"
                 >
                   Fermer
                 </button>
@@ -1368,7 +1368,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                     Orientation & Admissions UPGC
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -1398,7 +1398,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowOrientationModal(false)}
-                  className="px-4 py-2 bg-[#14532D] text-white text-xs font-semibold rounded-lg"
+                  className="px-4 py-2 bg-[#00703C] text-white text-xs font-semibold rounded-lg"
                 >
                   Fermer
                 </button>
@@ -1456,7 +1456,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveVideoModal(null)}
-                    className="px-4 py-2 bg-[#14532D] text-white text-xs font-semibold rounded-lg"
+                    className="px-4 py-2 bg-[#00703C] text-white text-xs font-semibold rounded-lg"
                   >
                     Fermer l’aperçu
                   </button>
@@ -1486,7 +1486,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                     Consultation à distance · {activeBookModal.ufr}
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -1523,7 +1523,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                     setActiveBookModal(null);
                     onOpenPortal('bibliotheque');
                   }}
-                  className="px-4 py-2 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534]"
+                  className="px-4 py-2 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60]"
                 >
                   Réserver cet ouvrage
                 </button>
@@ -1552,7 +1552,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
                     {activeInfoModal.subtitle}
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-[#1C1917] mt-1">
@@ -1577,7 +1577,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveInfoModal(null)}
-                  className="px-4 py-2 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534]"
+                  className="px-4 py-2 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60]"
                 >
                   Compris
                 </button>

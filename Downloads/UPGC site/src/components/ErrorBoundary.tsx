@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-[#FAF8F4] flex items-center justify-center p-6">
           <div className="max-w-lg w-full bg-white border border-[#E5E0D5] rounded-xl p-8">
-            <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold">
+            <p className="text-xs uppercase tracking-widest text-[#B35300] font-semibold">
               Portail UPGC · Alerte Système
             </p>
             <h2 className="text-2xl font-serif font-semibold text-[#1C1917] mt-2">
@@ -46,7 +46,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 px-4 py-2.5 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] transition-colors"
+              className="mt-6 px-4 py-2.5 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] transition-colors"
             >
               Recharger le portail
             </button>

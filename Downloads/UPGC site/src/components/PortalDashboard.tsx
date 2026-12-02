@@ -710,7 +710,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     <motion.span
                       layoutId="portal-sidebar-active"
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 bg-[#14532D] rounded-lg"
+                      className="absolute inset-0 bg-[#00703C] rounded-lg"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5 truncate">
@@ -748,7 +748,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
               type="button"
               onClick={() => onChangeTab(item.id)}
               className={`min-h-[40px] px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 ${
-                active ? 'bg-[#14532D] text-white' : 'bg-slate-100 text-slate-700'
+                active ? 'bg-[#00703C] text-white' : 'bg-slate-100 text-slate-700'
               }`}
             >
               {item.label}
@@ -823,7 +823,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-5">
                 <p className="text-xs text-slate-500">Moyenne générale LMD</p>
-                <p className="text-2xl font-semibold text-[#14532D] mt-1 font-mono tabular-nums">
+                <p className="text-2xl font-semibold text-[#00703C] mt-1 font-mono tabular-nums">
                   {averageGpa} / 20
                 </p>
                 <p className="text-xs text-slate-600 mt-1">
@@ -843,7 +843,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-[#14532D]" />
+                  <Bell className="w-4 h-4 text-[#00703C]" />
                   <h2 className="text-lg font-serif font-semibold text-slate-900">
                     Notifications en temps réel
                   </h2>
@@ -908,7 +908,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     onClick={() => setEnrollType('inscription')}
                     className={`py-2 px-3 text-xs font-medium rounded-lg border ${
                       enrollType === 'inscription'
-                        ? 'bg-[#14532D] text-white border-[#14532D]'
+                        ? 'bg-[#00703C] text-white border-[#00703C]'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -919,7 +919,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     onClick={() => setEnrollType('reinscription')}
                     className={`py-2 px-3 text-xs font-medium rounded-lg border ${
                       enrollType === 'reinscription'
-                        ? 'bg-[#14532D] text-white border-[#14532D]'
+                        ? 'bg-[#00703C] text-white border-[#00703C]'
                         : 'bg-slate-50 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -986,7 +986,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 <button
                   type="submit"
                   disabled={submittingEnroll}
-                  className="w-full py-2.5 px-4 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] disabled:opacity-60"
+                  className="w-full py-2.5 px-4 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] disabled:opacity-60"
                 >
                   {submittingEnroll ? 'Envoi en cours...' : 'Soumettre mon dossier 2026-2027'}
                 </button>
@@ -1047,7 +1047,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 <button
                   type="submit"
                   disabled={submittingPay}
-                  className="w-full py-2.5 px-4 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] disabled:opacity-60"
+                  className="w-full py-2.5 px-4 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] disabled:opacity-60"
                 >
                   {submittingPay ? 'Traitement...' : 'Enregistrer le paiement'}
                 </button>
@@ -1097,7 +1097,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleValidateEnrollment(item, 'valide')}
-                                className="text-xs font-medium text-[#14532D] hover:underline"
+                                className="text-xs font-medium text-[#00703C] hover:underline"
                               >
                                 Valider
                               </button>
@@ -1149,7 +1149,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleConfirmPayment(p)}
-                                className="text-xs font-medium text-[#14532D] hover:underline"
+                                className="text-xs font-medium text-[#00703C] hover:underline"
                               >
                                 Valider
                               </button>
@@ -1176,7 +1176,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                   </h2>
                   <p className="text-xs text-slate-500">
                     Moyenne pondérée :{' '}
-                    <span className="font-mono font-semibold text-[#14532D] tabular-nums">
+                    <span className="font-mono font-semibold text-[#00703C] tabular-nums">
                       {averageGpa} / 20
                     </span>{' '}
                     · Session normale
@@ -1215,7 +1215,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                         <td className="py-3 pr-4 text-right font-mono font-semibold tabular-nums">
                           {rec.grade.toFixed(2)}
                         </td>
-                        <td className="py-3 text-[#14532D] font-medium capitalize">
+                        <td className="py-3 text-[#00703C] font-medium capitalize">
                           {rec.status}
                         </td>
                       </tr>
@@ -1322,7 +1322,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] inline-flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] inline-flex items-center justify-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Publier en temps réel</span>
@@ -1353,7 +1353,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     <div key={r.id} className="py-3.5">
                       <p className="text-xs text-slate-500">
                         {r.ufr} · {r.department} · {r.level} ·{' '}
-                        <span className="uppercase font-semibold text-[#9A3412]">
+                        <span className="uppercase font-semibold text-[#B35300]">
                           {r.resourceType}
                         </span>
                       </p>
@@ -1409,7 +1409,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                   {filteredGrr.map((slot, idx) => (
                     <tr key={`${slot.day}-${idx}`}>
                       <td className="py-3 pr-4 font-semibold text-slate-900">{slot.day}</td>
-                      <td className="py-3 pr-4 font-mono text-xs tabular-nums text-[#14532D]">
+                      <td className="py-3 pr-4 font-mono text-xs tabular-nums text-[#00703C]">
                         {slot.time}
                       </td>
                       <td className="py-3 pr-4">
@@ -1470,7 +1470,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => handleReserveBook(book)}
-                        className="px-3 py-2 text-xs font-medium bg-[#14532D] text-white rounded-lg hover:bg-[#166534]"
+                        className="px-3 py-2 text-xs font-medium bg-[#00703C] text-white rounded-lg hover:bg-[#009E60]"
                       >
                         Réserver l’ouvrage
                       </button>
@@ -1529,7 +1529,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                   onClick={() => setActiveChannel(ch.id)}
                   className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
                     activeChannel === ch.id
-                      ? 'bg-[#14532D] text-white'
+                      ? 'bg-[#00703C] text-white'
                       : 'text-slate-700 hover:bg-slate-200/60'
                   }`}
                 >
@@ -1558,7 +1558,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                         <div
                           className={`max-w-md px-4 py-2.5 rounded-xl text-sm ${
                             isSelf
-                              ? 'bg-[#14532D] text-white'
+                              ? 'bg-[#00703C] text-white'
                               : 'bg-slate-100 text-slate-900 border border-slate-200'
                           }`}
                         >
@@ -1580,7 +1580,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] inline-flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] inline-flex items-center gap-1.5"
                 >
                   <Send className="w-4 h-4" />
                   <span>Envoyer</span>
@@ -1630,7 +1630,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 />
                 <button
                   type="submit"
-                  className="w-full py-2 px-4 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534]"
+                  className="w-full py-2 px-4 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60]"
                 >
                   Créer l’espace cloud
                 </button>
@@ -1650,7 +1650,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                       onClick={() => setSelectedProject(proj)}
                       className={`w-full text-left p-3 rounded-lg border transition-colors ${
                         selectedProject?.id === proj.id
-                          ? 'border-[#14532D] bg-emerald-50/50'
+                          ? 'border-[#00703C] bg-emerald-50/50'
                           : 'border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -1672,7 +1672,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
               ) : (
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs text-[#14532D] font-semibold">{selectedProject.ufr}</p>
+                    <p className="text-xs text-[#00703C] font-semibold">{selectedProject.ufr}</p>
                     <h3 className="text-xl font-serif font-semibold text-slate-900 mt-0.5">
                       {selectedProject.title}
                     </h3>
@@ -1718,7 +1718,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-[#14532D] text-white text-xs font-medium rounded-lg hover:bg-[#166534] inline-flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#00703C] text-white text-xs font-medium rounded-lg hover:bg-[#009E60] inline-flex items-center gap-1.5"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>Ajouter le document</span>
@@ -1734,7 +1734,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                       projectFiles.map((f) => (
                         <div key={f.id} className="py-3 flex items-center justify-between gap-3">
                           <div className="flex items-start gap-3">
-                            <FileText className="w-4 h-4 text-[#14532D] mt-1 shrink-0" />
+                            <FileText className="w-4 h-4 text-[#00703C] mt-1 shrink-0" />
                             <div>
                               <p className="text-sm font-medium text-slate-900">{f.fileName}</p>
                               <p className="text-xs text-slate-500">
@@ -1813,7 +1813,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
               </div>
               <button
                 type="submit"
-                className="px-4 py-2.5 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534]"
+                className="px-4 py-2.5 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60]"
               >
                 Enregistrer mon profil
               </button>
@@ -1845,7 +1845,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                   className={`px-3.5 py-2 text-xs font-medium rounded-lg ${
                     profile.mfaEnabled
                       ? 'bg-slate-200 text-slate-900'
-                      : 'bg-[#14532D] text-white'
+                      : 'bg-[#00703C] text-white'
                   }`}
                 >
                   {profile.mfaEnabled ? 'Désactiver' : 'Activer la MFA'}
@@ -1870,7 +1870,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-[#14532D] text-white text-xs font-medium rounded-lg"
+                      className="px-4 py-2 bg-[#00703C] text-white text-xs font-medium rounded-lg"
                     >
                       Vérifier le code
                     </button>
@@ -1903,7 +1903,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-[#14532D] font-semibold">
+                  <p className="text-xs uppercase tracking-widest text-[#00703C] font-semibold">
                     Consultation à distance · {readerBook.ufr}
                   </p>
                   <h3 className="text-xl font-serif font-semibold text-slate-900 mt-1">
@@ -1940,7 +1940,7 @@ export const PortalDashboard: React.FC<PortalDashboardProps> = ({
                     setReaderBook(null);
                     handleReserveBook(target);
                   }}
-                  className="px-4 py-2 bg-[#14532D] text-white text-sm font-medium rounded-lg"
+                  className="px-4 py-2 bg-[#00703C] text-white text-sm font-medium rounded-lg"
                 >
                   Réserver l’ouvrage
                 </button>

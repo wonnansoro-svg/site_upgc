@@ -6,11 +6,12 @@ import {
 } from '../types/upgc';
 
 export const UPGC_ASSETS = {
-  heroCampus: '/src/assets/images/hero_upgc_campus_1796172028845.jpg',
-  calaoEmblem: '/src/assets/images/upgc_calao_emblem_1796172028904.jpg',
-  sciencesLab: '/src/assets/images/ufr_sciences_lab_1796172029321.jpg',
-  igaField: '/src/assets/images/ufr_iga_agropastoral_1796172030896.jpg',
-  libraryRoom: '/src/assets/images/library_upgc_reading_1796172028816.jpg',
+  heroCampus: '/images/hero_upgc_campus_1796172028845.jpg',
+  calaoEmblem: '/images/upgc_calao_emblem_1796172028904.jpg',
+  logo: '/logo-upgc.png',
+  sciencesLab: '/images/ufr_sciences_lab_1796172029321.jpg',
+  igaField: '/images/ufr_iga_agropastoral_1796172030896.jpg',
+  libraryRoom: '/images/library_upgc_reading_1796172028816.jpg',
 } as const;
 
 export const OFFICIAL_STATS = [

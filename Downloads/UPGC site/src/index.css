@@ -4,6 +4,28 @@
   --font-serif: "Fraunces", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Palette UPGC : logo (bleu ciel, orange, vert laurier, jaune) + drapeau ivoirien */
+  --color-ci-orange: #F77F00;
+  --color-ci-green: #009E60;
+  --color-upgc-green: #00703C;
+  --color-upgc-blue: #3AA8DC;
+  --color-upgc-yellow: #FFD42A;
+
+  /* Les nuances emerald/amber suivent le vert et l'orange ivoiriens */
+  --color-emerald-50: #E6F6EE;
+  --color-emerald-100: #C2EBD6;
+  --color-emerald-200: #8FD9B5;
+  --color-emerald-300: #52C690;
+  --color-emerald-400: #1FB474;
+  --color-emerald-500: #009E60;
+  --color-emerald-800: #005A33;
+  --color-emerald-900: #003F24;
+  --color-amber-200: #FFD9A8;
+  --color-amber-300: #FFBC66;
+  --color-amber-400: #FF9A2E;
+  --color-amber-500: #F77F00;
+  --color-amber-600: #D96A00;
 }
 
 @layer base {

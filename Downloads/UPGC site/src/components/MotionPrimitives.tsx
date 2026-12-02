@@ -28,7 +28,7 @@ export const ScrollProgressRule: React.FC = () => {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed top-16 left-0 right-0 h-[2px] bg-[#14532D] z-40 pointer-events-none"
+      className="fixed top-16 left-0 right-0 h-[2px] bg-[#00703C] z-40 pointer-events-none"
     />
   );
 };
@@ -112,7 +112,7 @@ export const AnimatedStatCounter: React.FC<{
       transition={{ duration: 0.18, ease: EASE_OUT }}
       className="bg-white border border-[#E5E0D5] rounded-xl p-6 flex flex-col justify-between"
     >
-      <p className="font-mono text-4xl sm:text-5xl font-semibold text-[#14532D] tabular-nums tracking-tight">
+      <p className="font-mono text-4xl sm:text-5xl font-semibold text-[#00703C] tabular-nums tracking-tight">
         {displayValue.toLocaleString('fr-FR')}
       </p>
       <div className="mt-3">
@@ -244,7 +244,7 @@ export const CinematicScrollHero: React.FC<CinematicScrollHeroProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenPortal('overview')}
-                  className="px-6 py-3 bg-[#14532D] text-white text-sm font-medium rounded-lg"
+                  className="px-6 py-3 bg-[#00703C] text-white text-sm font-medium rounded-lg"
                 >
                   Accéder au Portail Étudiant
                 </button>
@@ -320,21 +320,21 @@ export const CinematicScrollHero: React.FC<CinematicScrollHeroProps> = ({
             <div className="flex items-center gap-3.5">
               <motion.div
                 style={{ x: calaoX, y: calaoY, rotate: calaoRotate }}
-                className="w-12 h-12 rounded-xl overflow-hidden bg-white border border-white/25 shrink-0 shadow-lg hidden md:block"
+                className="w-12 h-12 rounded-full overflow-hidden bg-white border border-white/25 shrink-0 shadow-lg hidden md:block"
               >
                 <img
-                  src={UPGC_ASSETS.calaoEmblem}
-                  alt="Emblème du Calao — UPGC"
+                  src={UPGC_ASSETS.logo}
+                  alt="Logo de l'Université Peleforo Gon Coulibaly"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain p-0.5"
                 />
               </motion.div>
-              <div className="w-11 h-11 rounded-xl overflow-hidden bg-white border border-white/25 shrink-0 md:hidden">
+              <div className="w-11 h-11 rounded-full overflow-hidden bg-white border border-white/25 shrink-0 md:hidden">
                 <img
-                  src={UPGC_ASSETS.calaoEmblem}
-                  alt="Emblème du Calao — UPGC"
+                  src={UPGC_ASSETS.logo}
+                  alt="Logo de l'Université Peleforo Gon Coulibaly"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain p-0.5"
                 />
               </div>
               <div className="text-xs uppercase tracking-widest text-stone-200">
@@ -416,7 +416,7 @@ export const CinematicScrollHero: React.FC<CinematicScrollHeroProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenPortal('overview')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#14532D] hover:bg-[#166534] text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00703C] hover:bg-[#009E60] text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
               >
                 <span>Accéder au Portail Étudiant</span>
                 <ArrowRight className="w-4 h-4" />
@@ -480,7 +480,7 @@ export const HorizontalVideothequeRail: React.FC<{
             transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_OUT }}
             whileHover={shouldReduce ? undefined : { y: -4 }}
             onClick={() => onSelectVideo(item)}
-            className="group text-left bg-[#FAF8F4] border border-[#E5E0D5] hover:border-[#14532D] rounded-xl overflow-hidden flex flex-col justify-between transition-colors"
+            className="group text-left bg-[#FAF8F4] border border-[#E5E0D5] hover:border-[#00703C] rounded-xl overflow-hidden flex flex-col justify-between transition-colors"
           >
             <div className="relative aspect-[16/10] bg-stone-200 overflow-hidden">
               <img
@@ -491,14 +491,14 @@ export const HorizontalVideothequeRail: React.FC<{
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end justify-between p-3 text-white">
                 <span className="text-[11px] font-mono tabular-nums">{item.duration}</span>
-                <span className="w-8 h-8 rounded-full bg-white/90 text-[#14532D] flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span className="w-8 h-8 rounded-full bg-white/90 text-[#00703C] flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 </span>
               </div>
             </div>
             <div className="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold text-[#9A3412]">{item.badge}</p>
+                <p className="text-xs font-semibold text-[#B35300]">{item.badge}</p>
                 <h4 className="text-sm font-serif font-semibold text-[#1C1917] mt-1.5 leading-snug line-clamp-3">
                   {item.title}
                 </h4>
@@ -588,7 +588,7 @@ export const SplitFlapAcademicBoard: React.FC<{
                       <motion.span
                         layoutId="splitflap-active"
                         transition={{ duration: 0.2, ease: EASE_OUT }}
-                        className="absolute inset-0 bg-[#14532D] rounded-lg"
+                        className="absolute inset-0 bg-[#00703C] rounded-lg"
                       />
                     )}
                     <span className="relative z-10">{UNIT_CODES[u.id].code}</span>
@@ -674,7 +674,7 @@ export const SplitFlapAcademicBoard: React.FC<{
                   cy="160"
                   r="112"
                   fill="none"
-                  stroke="#14532D"
+                  stroke="#00703C"
                   strokeWidth="1.5"
                 />
                 <ellipse
@@ -695,18 +695,18 @@ export const SplitFlapAcademicBoard: React.FC<{
                   stroke="currentColor"
                   strokeWidth="1"
                 />
-                <circle cx="160" cy="14" r="4" fill="#F59E0B" />
-                <circle cx="272" cy="160" r="4" fill="#10B981" />
-                <circle cx="160" cy="306" r="4" fill="#F59E0B" />
+                <circle cx="160" cy="14" r="4" fill="#F77F00" />
+                <circle cx="272" cy="160" r="4" fill="#009E60" />
+                <circle cx="160" cy="306" r="4" fill="#F77F00" />
               </motion.svg>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
                 <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-amber-500/70 bg-white mb-3">
                   <img
-                    src={UPGC_ASSETS.calaoEmblem}
-                    alt="Sceau du Calao UPGC"
+                    src={UPGC_ASSETS.logo}
+                    alt="Logo de l'Université Peleforo Gon Coulibaly"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-0.5"
                   />
                 </div>
                 <p className="font-mono text-xs text-stone-400 tabular-nums">

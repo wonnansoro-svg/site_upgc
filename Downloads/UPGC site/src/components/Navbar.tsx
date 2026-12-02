@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import { UserProfile } from '../types/upgc';
+import { UPGC_ASSETS } from '../data/upgcCatalog';
 
 interface NavSubItem {
   label: string;
@@ -124,6 +125,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       ref={navRef}
       className="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E5E0D5]"
     >
+      {/* Bandeau tricolore — drapeau de la Côte d'Ivoire */}
+      <div className="flex h-1" aria-hidden="true">
+        <span className="flex-1 bg-[#F77F00]" />
+        <span className="flex-1 bg-white" />
+        <span className="flex-1 bg-[#009E60]" />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Wordmark */}
         <button
@@ -137,9 +144,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               onNavigateSection('accueil');
             }
           }}
-          className="text-lg font-serif font-semibold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#14532D] rounded"
+          className="flex items-center gap-2.5 text-lg font-serif font-semibold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#00703C] rounded"
         >
-          UPGC Korhogo
+          <img
+            src={UPGC_ASSETS.logo}
+            alt=""
+            className="w-10 h-10 object-contain shrink-0"
+          />
+          <span>
+            UPGC <span className="text-[#D96A00]">Korhogo</span>
+          </span>
         </button>
 
         {/* Zone 2: 5 concise single-line nav links with organized sub-menus */}
@@ -152,8 +166,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => setOpenMenu(isOpen ? null : group.id)}
                   aria-expanded={isOpen}
-                  className={`inline-flex items-center gap-1 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#14532D] rounded ${
-                    isOpen ? 'text-[#14532D]' : 'text-[#44403C] hover:text-[#14532D]'
+                  className={`inline-flex items-center gap-1 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#00703C] rounded ${
+                    isOpen ? 'text-[#00703C]' : 'text-[#44403C] hover:text-[#00703C]'
                   }`}
                 >
                   <span>{group.label}</span>
@@ -192,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenPortal('overview')}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#14532D] text-white text-sm font-medium rounded-lg hover:bg-[#166534] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D]"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#00703C] text-white text-sm font-medium rounded-lg hover:bg-[#009E60] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00703C]"
             >
               <span>{userProfile ? 'Mon Portail' : 'Portail Étudiant'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -229,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileOpen(false);
                   onOpenPortal('overview');
                 }}
-                className="w-full min-h-[44px] px-4 py-2.5 bg-[#14532D] text-white text-sm font-medium rounded-lg flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] px-4 py-2.5 bg-[#00703C] text-white text-sm font-medium rounded-lg flex items-center justify-center gap-2"
               >
                 <span>{userProfile ? 'Accéder à Mon Portail' : 'Connexion Portail Étudiant'}</span>
                 <ArrowRight className="w-4 h-4" />

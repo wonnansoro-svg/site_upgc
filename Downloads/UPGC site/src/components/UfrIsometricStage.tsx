@@ -28,43 +28,43 @@ const UNIT_THEME: Record<
   'sciences-biologiques': {
     bg: 'from-[#0E2419] via-[#133324] to-[#0A1912]',
     grid: '#23533A',
-    accent: '#34D399',
-    secondary: '#FBBF24',
+    accent: '#2FD08A',
+    secondary: '#FFD42A',
     label: 'Complexe Biomoléculaire & Géosciences',
   },
   'sciences-sociales': {
     bg: 'from-[#1C1917] via-[#292524] to-[#141210]',
     grid: '#44403C',
-    accent: '#F59E0B',
-    secondary: '#60A5FA',
+    accent: '#F77F00',
+    secondary: '#5BB8E8',
     label: 'Agora Juridique, Économique & Humaine',
   },
   'lettres-arts': {
     bg: 'from-[#2A1810] via-[#3B2115] to-[#1A0E09]',
     grid: '#5C3422',
-    accent: '#FB923C',
-    secondary: '#FDE68A',
+    accent: '#FF9A3C',
+    secondary: '#FFEB80',
     label: 'Studio Médias, Lettres & Langues',
   },
   medecine: {
     bg: 'from-[#0F1E2E] via-[#152C44] to-[#0A1520]',
     grid: '#26496E',
-    accent: '#38BDF8',
-    secondary: '#34D399',
+    accent: '#3AA8DC',
+    secondary: '#2FD08A',
     label: 'Centre Hospitalo-Universitaire & Simulation',
   },
   iga: {
     bg: 'from-[#182612] via-[#22361A] to-[#101A0C]',
     grid: '#38572A',
-    accent: '#84CC16',
-    secondary: '#F59E0B',
+    accent: '#5DBB2F',
+    secondary: '#F77F00',
     label: 'Station Agropastorale & Micropropagation Karité',
   },
   cfc: {
     bg: 'from-[#181826] via-[#222238] to-[#10101A]',
     grid: '#3B3B63',
-    accent: '#A78BFA',
-    secondary: '#34D399',
+    accent: '#FFD42A',
+    secondary: '#2FD08A',
     label: 'Hub Numérique, Gestion & Management',
   },
 };
@@ -190,9 +190,9 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
               {unitId === 'sciences-biologiques' && (
                 <g>
                   {/* Main Bio Lab Isometric Building */}
-                  <polygon points="150,110 210,78 260,105 200,137" fill="#1E4D36" stroke="#34D399" strokeWidth="1" />
-                  <polygon points="150,110 200,137 200,170 150,143" fill="#143826" stroke="#34D399" strokeWidth="0.8" />
-                  <polygon points="200,137 260,105 260,138 200,170" fill="#0F291C" stroke="#34D399" strokeWidth="0.8" />
+                  <polygon points="150,110 210,78 260,105 200,137" fill="#1E4D36" stroke="#2FD08A" strokeWidth="1" />
+                  <polygon points="150,110 200,137 200,170 150,143" fill="#143826" stroke="#2FD08A" strokeWidth="0.8" />
+                  <polygon points="200,137 260,105 260,138 200,170" fill="#0F291C" stroke="#2FD08A" strokeWidth="0.8" />
 
                   {/* Géosciences Rotating Core Column (Dept 0) */}
                   <motion.g
@@ -207,9 +207,9 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     style={{ transformOrigin: '118px 96px' }}
                   >
-                    <ellipse cx="118" cy="108" rx="22" ry="12" fill="#284B39" stroke="#FBBF24" strokeWidth="1.2" />
-                    <ellipse cx="118" cy="96" rx="18" ry="10" fill="#1C3A2B" stroke="#34D399" strokeWidth="1" />
-                    <ellipse cx="118" cy="84" rx="14" ry="8" fill="#34D399" fillOpacity="0.45" stroke="#FBBF24" strokeWidth="1" />
+                    <ellipse cx="118" cy="108" rx="22" ry="12" fill="#284B39" stroke="#FFD42A" strokeWidth="1.2" />
+                    <ellipse cx="118" cy="96" rx="18" ry="10" fill="#1C3A2B" stroke="#2FD08A" strokeWidth="1" />
+                    <ellipse cx="118" cy="84" rx="14" ry="8" fill="#2FD08A" fillOpacity="0.45" stroke="#FFD42A" strokeWidth="1" />
                   </motion.g>
 
                   {/* Biochimie Bubbling Flasks & Helix (Dept 1 & 4) */}
@@ -225,14 +225,14 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: activeIdx === 4 ? 6 : 1.8, repeat: Infinity, ease: 'linear' }}
                     style={{ transformOrigin: '245px 82px' }}
                   >
-                    <circle cx="245" cy="82" r="14" fill="none" stroke="#34D399" strokeWidth="1.2" strokeDasharray="3 3" />
-                    <circle cx="245" cy="82" r="6" fill="#FBBF24" />
+                    <circle cx="245" cy="82" r="14" fill="none" stroke="#2FD08A" strokeWidth="1.2" strokeDasharray="3 3" />
+                    <circle cx="245" cy="82" r="6" fill="#FFD42A" />
                     {!shouldReduce && (
                       <motion.circle
                         cx="245"
                         cy="72"
                         r="2.5"
-                        fill="#34D399"
+                        fill="#2FD08A"
                         animate={{ cy: [76, 54, 76], opacity: [1, 0.2, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
                       />
@@ -254,12 +254,12 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                   >
                     <path
                       d="M118,166 Q145,134 172,166 Z"
-                      fill="#34D399"
+                      fill="#2FD08A"
                       fillOpacity={activeIdx === 2 || activeIdx === 3 ? '0.45' : '0.28'}
-                      stroke="#34D399"
+                      stroke="#2FD08A"
                       strokeWidth="1.2"
                     />
-                    <ellipse cx="145" cy="166" rx="27" ry="10" fill="#14532D" stroke="#34D399" strokeWidth="1" />
+                    <ellipse cx="145" cy="166" rx="27" ry="10" fill="#00703C" stroke="#2FD08A" strokeWidth="1" />
                   </motion.g>
                 </g>
               )}
@@ -268,9 +268,9 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
               {unitId === 'sciences-sociales' && (
                 <g>
                   {/* Civic Agora Courthouse & Amphitheater */}
-                  <polygon points="135,108 195,76 255,108 195,140" fill="#3A332D" stroke="#F59E0B" strokeWidth="1.1" />
-                  <polygon points="135,108 195,140 195,170 135,138" fill="#292420" stroke="#F59E0B" strokeWidth="0.8" />
-                  <polygon points="195,140 255,108 255,138 195,170" fill="#1E1A17" stroke="#F59E0B" strokeWidth="0.8" />
+                  <polygon points="135,108 195,76 255,108 195,140" fill="#3A332D" stroke="#F77F00" strokeWidth="1.1" />
+                  <polygon points="135,108 195,140 195,170 135,138" fill="#292420" stroke="#F77F00" strokeWidth="0.8" />
+                  <polygon points="195,140 255,108 255,138 195,170" fill="#1E1A17" stroke="#F77F00" strokeWidth="0.8" />
 
                   {/* Économie Animated Rising Bars (Dept 2 & 1 Histoire) */}
                   <g>
@@ -282,7 +282,7 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                         width="7"
                         height={24 + b * 6}
                         rx="1.5"
-                        fill={activeIdx === 2 || activeIdx === 1 ? '#F59E0B' : '#60A5FA'}
+                        fill={activeIdx === 2 || activeIdx === 1 ? '#F77F00' : '#5BB8E8'}
                         animate={
                           shouldReduce
                             ? undefined
@@ -310,8 +310,8 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     }}
                     style={{ transformOrigin: '118px 94px' }}
                   >
-                    <circle cx="118" cy="94" r="16" fill="none" stroke="#60A5FA" strokeWidth="1.2" />
-                    <ellipse cx="118" cy="94" rx="7" ry="16" fill="none" stroke="#F59E0B" strokeWidth="1" />
+                    <circle cx="118" cy="94" r="16" fill="none" stroke="#5BB8E8" strokeWidth="1.2" />
+                    <ellipse cx="118" cy="94" rx="7" ry="16" fill="none" stroke="#F77F00" strokeWidth="1" />
                   </motion.g>
 
                   {/* Droit / Sociologie / Philosophie Balanced Scales (Dept 3, 4, 5) */}
@@ -327,10 +327,10 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     style={{ transformOrigin: '148px 160px' }}
                   >
-                    <line x1="130" y1="158" x2="166" y2="158" stroke="#F59E0B" strokeWidth="1.8" />
-                    <line x1="148" y1="158" x2="148" y2="178" stroke="#F59E0B" strokeWidth="1.8" />
-                    <circle cx="130" cy="166" r="5" fill="#F59E0B" fillOpacity="0.6" />
-                    <circle cx="166" cy="166" r="5" fill="#F59E0B" fillOpacity="0.6" />
+                    <line x1="130" y1="158" x2="166" y2="158" stroke="#F77F00" strokeWidth="1.8" />
+                    <line x1="148" y1="158" x2="148" y2="178" stroke="#F77F00" strokeWidth="1.8" />
+                    <circle cx="130" cy="166" r="5" fill="#F77F00" fillOpacity="0.6" />
+                    <circle cx="166" cy="166" r="5" fill="#F77F00" fillOpacity="0.6" />
                   </motion.g>
                 </g>
               )}
@@ -339,12 +339,12 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
               {unitId === 'lettres-arts' && (
                 <g>
                   {/* Media Broadcast & Cultural Pavilion */}
-                  <polygon points="142,110 202,78 262,110 202,142" fill="#522E1E" stroke="#FB923C" strokeWidth="1.1" />
-                  <polygon points="142,110 202,142 202,174 142,142" fill="#3B2014" stroke="#FB923C" strokeWidth="0.8" />
-                  <polygon points="202,142 262,110 262,142 202,174" fill="#28150D" stroke="#FB923C" strokeWidth="0.8" />
+                  <polygon points="142,110 202,78 262,110 202,142" fill="#522E1E" stroke="#FF9A3C" strokeWidth="1.1" />
+                  <polygon points="142,110 202,142 202,174 142,142" fill="#3B2014" stroke="#FF9A3C" strokeWidth="0.8" />
+                  <polygon points="202,142 262,110 262,142 202,174" fill="#28150D" stroke="#FF9A3C" strokeWidth="0.8" />
 
                   {/* Communication Broadcast Tower Waves (Dept 0) */}
-                  <line x1="118" y1="122" x2="118" y2="72" stroke="#FDE68A" strokeWidth="2" />
+                  <line x1="118" y1="122" x2="118" y2="72" stroke="#FFEB80" strokeWidth="2" />
                   {[1, 2, 3].map((ring) => (
                     <motion.circle
                       key={ring}
@@ -352,7 +352,7 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                       cy="72"
                       r={ring * 8}
                       fill="none"
-                      stroke={activeIdx === 0 ? '#FDE68A' : '#FB923C'}
+                      stroke={activeIdx === 0 ? '#FFEB80' : '#FF9A3C'}
                       strokeWidth="1.2"
                       animate={
                         shouldReduce
@@ -379,12 +379,12 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                   >
                     <path
                       d="M225,84 Q245,76 265,84 L265,104 Q245,96 225,104 Z"
-                      fill="#FDE68A"
+                      fill="#FFEB80"
                       fillOpacity={activeIdx >= 1 ? '0.45' : '0.25'}
-                      stroke="#FDE68A"
+                      stroke="#FFEB80"
                       strokeWidth="1.2"
                     />
-                    <line x1="245" y1="80" x2="245" y2="100" stroke="#FB923C" strokeWidth="1.2" />
+                    <line x1="245" y1="80" x2="245" y2="100" stroke="#FF9A3C" strokeWidth="1.2" />
                   </motion.g>
                 </g>
               )}
@@ -393,9 +393,9 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
               {unitId === 'medecine' && (
                 <g>
                   {/* University Hospital Complex */}
-                  <polygon points="138,108 198,74 260,108 200,142" fill="#1B3C5E" stroke="#38BDF8" strokeWidth="1.1" />
-                  <polygon points="138,108 200,142 200,174 138,140" fill="#132B44" stroke="#38BDF8" strokeWidth="0.8" />
-                  <polygon points="200,142 260,108 260,140 200,174" fill="#0E2033" stroke="#38BDF8" strokeWidth="0.8" />
+                  <polygon points="138,108 198,74 260,108 200,142" fill="#1B3C5E" stroke="#3AA8DC" strokeWidth="1.1" />
+                  <polygon points="138,108 200,142 200,174 138,140" fill="#132B44" stroke="#3AA8DC" strokeWidth="0.8" />
+                  <polygon points="200,142 260,108 260,140 200,174" fill="#0E2033" stroke="#3AA8DC" strokeWidth="0.8" />
                   {/* Pulsing Medical Cross */}
                   <motion.g
                     animate={
@@ -406,15 +406,15 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: 1.6, repeat: Infinity }}
                     style={{ transformOrigin: '200px 108px' }}
                   >
-                    <rect x="195" y="96" width="10" height="24" rx="1.5" fill="#34D399" />
-                    <rect x="188" y="103" width="24" height="10" rx="1.5" fill="#34D399" />
+                    <rect x="195" y="96" width="10" height="24" rx="1.5" fill="#2FD08A" />
+                    <rect x="188" y="103" width="24" height="10" rx="1.5" fill="#2FD08A" />
                   </motion.g>
 
                   {/* Animated ECG Heartbeat Pulse Waveform */}
                   <motion.path
                     d="M95,95 L112,95 L118,80 L126,110 L134,88 L140,95 L156,95"
                     fill="none"
-                    stroke={activeIdx === 0 || activeIdx === 3 ? '#FBBF24' : '#34D399'}
+                    stroke={activeIdx === 0 || activeIdx === 3 ? '#FFD42A' : '#2FD08A'}
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     animate={shouldReduce ? undefined : { pathLength: [0.15, 1, 0.15], opacity: [0.5, 1, 0.5] }}
@@ -427,7 +427,7 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     cy="82"
                     r="15"
                     fill="none"
-                    stroke={activeIdx === 2 || activeIdx === 4 ? '#34D399' : '#38BDF8'}
+                    stroke={activeIdx === 2 || activeIdx === 4 ? '#2FD08A' : '#3AA8DC'}
                     strokeWidth="1.4"
                     animate={
                       shouldReduce
@@ -449,7 +449,7 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: 2, repeat: Infinity }}
                     style={{ transformOrigin: '155px 108px' }}
                   >
-                    <polygon points="105,112 165,80 210,104 150,136" fill="#2D4F1E" stroke="#84CC16" strokeWidth="1.1" />
+                    <polygon points="105,112 165,80 210,104 150,136" fill="#2D4F1E" stroke="#5DBB2F" strokeWidth="1.1" />
                     {[0, 1, 2].map((row) => (
                       <motion.line
                         key={row}
@@ -457,7 +457,7 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                         y1={110 + row * 6}
                         x2={166 + row * 12}
                         y2={84 + row * 6}
-                        stroke="#84CC16"
+                        stroke="#5DBB2F"
                         strokeWidth="2.5"
                         strokeDasharray="4 4"
                         animate={shouldReduce ? undefined : { opacity: [0.4, 1, 0.4] }}
@@ -471,8 +471,8 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     animate={shouldReduce ? undefined : { y: activeIdx === 1 ? [-5, 2, -5] : 0 }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   >
-                    <rect x="228" y="72" width="22" height="36" rx="6" fill="#3F4F24" stroke="#F59E0B" strokeWidth="1.2" />
-                    <ellipse cx="239" cy="72" rx="11" ry="5" fill="#F59E0B" fillOpacity="0.65" />
+                    <rect x="228" y="72" width="22" height="36" rx="6" fill="#3F4F24" stroke="#F77F00" strokeWidth="1.2" />
+                    <ellipse cx="239" cy="72" rx="11" ry="5" fill="#F77F00" fillOpacity="0.65" />
                   </motion.g>
 
                   {/* Rotating Solar Windmill (Dept 2: Zootechnie) */}
@@ -482,8 +482,8 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                     transition={{ duration: activeIdx === 2 ? 2.4 : 5, repeat: Infinity, ease: 'linear' }}
                     style={{ transformOrigin: '152px 144px' }}
                   >
-                    <line x1="152" y1="130" x2="152" y2="158" stroke="#84CC16" strokeWidth="1.8" />
-                    <line x1="138" y1="144" x2="166" y2="144" stroke="#84CC16" strokeWidth="1.8" />
+                    <line x1="152" y1="130" x2="152" y2="158" stroke="#5DBB2F" strokeWidth="1.8" />
+                    <line x1="138" y1="144" x2="166" y2="144" stroke="#5DBB2F" strokeWidth="1.8" />
                   </motion.g>
                 </g>
               )}
@@ -509,19 +509,19 @@ export const UfrIsometricStage: React.FC<UfrIsometricStageProps> = ({
                       <polygon
                         points={`${122 + tower * 52},${116 - tower * 8} ${150 + tower * 52},${100 - tower * 8} ${178 + tower * 52},${116 - tower * 8} ${150 + tower * 52},${132 - tower * 8}`}
                         fill={activeIdx === tower ? '#4C468A' : '#363263'}
-                        stroke="#A78BFA"
+                        stroke="#FFD42A"
                         strokeWidth="1.1"
                       />
                       <polygon
                         points={`${122 + tower * 52},${116 - tower * 8} ${150 + tower * 52},${132 - tower * 8} ${150 + tower * 52},${166} ${122 + tower * 52},${150}`}
                         fill="#232045"
-                        stroke="#A78BFA"
+                        stroke="#FFD42A"
                         strokeWidth="0.8"
                       />
                       <polygon
                         points={`${150 + tower * 52},${132 - tower * 8} ${178 + tower * 52},${116 - tower * 8} ${178 + tower * 52},${150} ${150 + tower * 52},${166}`}
                         fill="#191733"
-                        stroke="#A78BFA"
+                        stroke="#FFD42A"
                         strokeWidth="0.8"
                       />
                     </motion.g>
