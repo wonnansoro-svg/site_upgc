@@ -1,0 +1,6 @@
+{
+  "name": "COIC SA — Compagnie Ivoirienne de Coton",
+  "description": "Plateforme institutionnelle et B2B de la Compagnie Ivoirienne de Coton (COIC SA), groupe agro-industriel intégré de la graine au textile en Côte d'Ivoire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
